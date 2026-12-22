@@ -1,0 +1,1099 @@
+<!-- ... existing code ... -->
+                    colors: {
+                        brand: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            200: '#c7d2fe',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                            900: '#312e81',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @media print {
+            header, footer, #toast-container, #confirm-modal, #history-modal, .no-print {
+                display: none !important;
+            }
+            body {
+                background: #ffffff !important;
+                color: #0f172a !important;
+            }
+            main {
+                padding: 0 !important;
+                max-width: 100% !important;
+            }
+            .print-clean {
+                box-shadow: none !important;
+                border: 1px solid #cbd5e1 !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col selection:bg-brand-100 selection:text-brand-900">
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-slate-200/80">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-3 cursor-pointer" onclick="confirmGoHome()">
+                <!-- Logo MUFID Talent & Performance Solutions (Vektor SVG Presisi) -->
+                <svg class="h-9 sm:h-10 w-auto shrink-0" viewBox="0 0 650 185" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="MUFID Talent & Performance Solutions">
+                    <!-- Lingkaran Merah Atas -->
+                    <circle cx="128" cy="36" r="30" fill="#FF0000"/>
+                    <!-- Bentuk Gelombang Huruf M Merah -->
+                    <path d="M30 140 L76 74 C90 54 115 54 130 72 L134 77 C140 84 148 84 154 77 L166 63 C184 42 215 44 231 66 L246 87 C264 112 252 148 222 156 C204 161 185 153 175 137 L164 120 C159 112 148 112 142 119 L126 139 C110 158 81 156 68 135 L66 132 L54 149 C44 164 23 166 11 154 C1 144 0 128 9 116 L30 140 Z" fill="#FF0000"/>
+                    <!-- Teks Utama MUFID -->
+                    <text x="285" y="102" fill="#0A0A0A" font-family="'Plus Jakarta Sans', 'Inter', sans-serif" font-weight="900" font-size="94" letter-spacing="4">MUFID</text>
+                    <!-- Subjudul -->
+                    <text x="288" y="137" fill="#0A0A0A" font-family="'Plus Jakarta Sans', 'Inter', sans-serif" font-weight="800" font-size="20.5" letter-spacing="0.8">TALENT &amp; PERFORMANCE SOLUTIONS</text>
+                    <!-- Tagline -->
+                    <text x="288" y="167" fill="#334155" font-family="'Inter', sans-serif" font-weight="400" font-size="18.5" letter-spacing="0.2">Building Competence, Improving Performance</text>
+                </svg>
+                <div class="border-l border-slate-200 pl-3 flex flex-col justify-center">
+                    <span class="font-display font-bold text-base sm:text-lg tracking-tight text-slate-900 leading-none">Mufid<span class="text-brand-600">PersonaID</span></span>
+                    <span class="hidden md:inline-block text-[11px] text-slate-400 font-medium mt-1">Analisis Mandiri MBTI</span>
+                </div>
+            </div>
+            
+            <div class="flex items-center gap-2">
+                <button type="button" onclick="openHistoryModal()" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-slate-600 hover:text-brand-600 transition-colors px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-brand-50 border border-slate-200/80 cursor-pointer">
+                    <i data-lucide="history" class="w-4 h-4 text-brand-600"></i>
+                    <span class="hidden sm:inline">Riwayat</span>
+                    <span id="nav-history-count" class="px-1.5 py-0.5 text-[11px] font-bold rounded-md bg-white text-slate-700 border border-slate-200">0</span>
+                </button>
+                <button type="button" onclick="openQuestionManager()" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-slate-600 hover:text-brand-600 transition-colors px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-brand-50 border border-slate-200/80 cursor-pointer">
+                    <i data-lucide="sliders-horizontal" class="w-4 h-4 text-brand-600"></i>
+                    <span class="hidden sm:inline">Kelola Soal</span>
+                    <span id="nav-q-count" class="px-1.5 py-0.5 text-[11px] font-bold rounded-md bg-brand-600 text-white">70</span>
+                </button>
+                <button id="btn-nav-restart" type="button" onclick="confirmRestart()" class="hidden items-center gap-1.5 text-xs sm:text-sm font-medium text-slate-600 hover:text-brand-600 transition-colors px-3 py-1.5 rounded-xl hover:bg-slate-100 cursor-pointer">
+                    <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                    <span class="hidden sm:inline">Ulangi Tes</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-grow max-w-5xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-10">
+
+        <!-- ========================================================= -->
+        <!-- 1. INTRO & DATA PESERTA SECTION                             -->
+        <!-- ========================================================= -->
+        <section id="section-intro" class="space-y-8">
+            <div class="bg-white rounded-3xl p-6 sm:p-10 shadow-sm border border-slate-200/80 relative overflow-hidden">
+                <div class="absolute -top-24 -right-24 w-64 h-64 bg-brand-50 rounded-full blur-3xl opacity-80 pointer-events-none"></div>
+                <div class="absolute -bottom-24 -left-24 w-64 h-64 bg-sky-50 rounded-full blur-3xl opacity-80 pointer-events-none"></div>
+
+                <!-- Banner Lanjutkan Sesi Tes Tersimpan (muncul otomatis jika ada sesi belum selesai) -->
+                <div id="resume-session-banner" class="hidden relative z-10 mb-6 bg-amber-50 border border-amber-200 rounded-2xl p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+                    <div class="flex items-start sm:items-center gap-3">
+                        <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
+                            <i data-lucide="clock" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <div class="text-xs font-bold text-amber-900 uppercase tracking-wider">Sesi Tes Belum Selesai Ditemukan</div>
+                            <p id="resume-session-text" class="text-xs sm:text-sm text-amber-800 mt-0.5">Peserta: - (Terjawab 0 dari 70 soal)</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2 w-full sm:w-auto">
+                        <button type="button" onclick="discardSavedSession()" class="flex-1 sm:flex-none px-3 py-1.5 rounded-xl bg-white hover:bg-amber-100/60 text-amber-800 border border-amber-200 text-xs font-semibold cursor-pointer">
+                            Hapus Sesi
+                        </button>
+                        <button type="button" onclick="resumeSavedSession()" class="flex-1 sm:flex-none px-4 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold shadow-sm cursor-pointer">
+                            Lanjutkan Tes
+                        </button>
+                    </div>
+                </div>
+
+                <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                    <!-- Kolom Kiri: Deskripsi & Dimensi -->
+                    <div class="lg:col-span-6 space-y-5 text-center lg:text-left">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-50 text-brand-700 text-xs font-semibold tracking-wide uppercase">
+                            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                            <span>Asesmen Kepribadian & Peran Kerja</span>
+                        </div>
+                        
+                        <h1 class="font-display text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight leading-tight">
+                            Kenali Tipe Kepribadian & <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-600 to-indigo-500">Potensi Peran Anda</span>
+                        </h1>
+                        
+                        <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                            Isi data diri dan konteks pekerjaan Anda, lalu jawab kuesioner dengan jujur sesuai kecenderungan alami Anda untuk mendapatkan analisis MBTI serta kesesuaian peran kerja secara mendalam.
+                        </p>
+
+                        <!-- 4 Dimensions Mini Cards -->
+                        <div class="grid grid-cols-2 gap-3 pt-1 text-left">
+                            <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-100">
+                                <div class="text-xs font-bold text-brand-600 mb-0.5">E vs I</div>
+                                <div class="font-semibold text-slate-900 text-xs sm:text-sm">Sumber Energi</div>
+                                <p class="text-[11px] text-slate-500 mt-0.5">Extraversion vs Introversion</p>
+                            </div>
+                            <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-100">
+                                <div class="text-xs font-bold text-emerald-600 mb-0.5">S vs N</div>
+                                <div class="font-semibold text-slate-900 text-xs sm:text-sm">Pola Informasi</div>
+                                <p class="text-[11px] text-slate-500 mt-0.5">Sensing vs Intuition</p>
+                            </div>
+                            <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-100">
+                                <div class="text-xs font-bold text-amber-600 mb-0.5">T vs F</div>
+                                <div class="font-semibold text-slate-900 text-xs sm:text-sm">Pengambilan Keputusan</div>
+                                <p class="text-[11px] text-slate-500 mt-0.5">Thinking vs Feeling</p>
+                            </div>
+                            <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-100">
+                                <div class="text-xs font-bold text-rose-600 mb-0.5">J vs P</div>
+                                <div class="font-semibold text-slate-900 text-xs sm:text-sm">Gaya Hidup & Kerja</div>
+                                <p class="text-[11px] text-slate-500 mt-0.5">Judging vs Perceiving</p>
+                            </div>
+                        </div>
+
+                        <!-- Info Status Pertanyaan Aktif -->
+                        <div class="bg-slate-50/90 border border-slate-200/80 rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-left">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-xl bg-brand-100 text-brand-600 flex items-center justify-center shrink-0">
+                                    <i data-lucide="list-checks" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <div class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Set Pertanyaan Aktif</div>
+                                    <div class="text-sm font-bold text-slate-800" id="intro-q-status">70 Pertanyaan Revisi Terbaru</div>
+                                </div>
+                            </div>
+                            <button type="button" onclick="openQuestionManager()" class="w-full sm:w-auto px-3.5 py-2 rounded-xl bg-white hover:bg-brand-50 text-brand-600 border border-slate-200 hover:border-brand-200 text-xs font-semibold transition-colors cursor-pointer shrink-0">
+                                Kelola / Impor Soal
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Kolom Kanan: Form Data Diri & Konteks Pekerjaan -->
+                    <div class="lg:col-span-6 bg-slate-50/80 rounded-2xl p-5 sm:p-6 border border-slate-200/90 shadow-inner">
+                        <div class="flex items-center gap-2 mb-4 pb-3 border-b border-slate-200/80">
+                            <i data-lucide="user-check" class="w-5 h-5 text-brand-600"></i>
+                            <h2 class="font-display font-bold text-base sm:text-lg text-slate-900">Data Peserta & Konteks Peran</h2>
+                        </div>
+
+                        <form id="profile-form" onsubmit="handleStartTest(event)" class="space-y-4">
+                            <!-- Nama Lengkap -->
+                            <div>
+                                <label for="input-name" class="block text-xs font-semibold text-slate-700 mb-1.5">
+                                    Nama Lengkap <span class="text-rose-500">*</span>
+                                </label>
+                                <div class="relative">
+                                    <i data-lucide="user" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                                    <input type="text" id="input-name" required placeholder="Contoh: Budi Santoso"
+                                        class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white border border-slate-300 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 transition-all">
+                                </div>
+                            </div>
+
+                            <!-- Pekerjaan / Jabatan -->
+                            <div>
+                                <label for="input-job" class="block text-xs font-semibold text-slate-700 mb-1.5">
+                                    Pekerjaan / Jabatan Saat Ini <span class="text-rose-500">*</span>
+                                </label>
+                                <div class="relative">
+                                    <i data-lucide="briefcase" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                                    <input type="text" id="input-job" required placeholder="Contoh: Staff Operasional, Supervisor, Mahasiswa..."
+                                        class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white border border-slate-300 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 transition-all">
+                                </div>
+                            </div>
+
+                            <!-- Opsi Pengisian Job Desc -->
+                            <div class="pt-1">
+                                <div class="flex items-center justify-between mb-1.5">
+                                    <label for="input-jobdesc" class="text-xs font-semibold text-slate-700 flex items-center gap-1.5">
+                                        <span>Job Description / Tanggung Jawab Utama</span>
+                                        <span class="px-1.5 py-0.5 text-[10px] font-medium rounded bg-slate-200/80 text-slate-600">Opsional</span>
+                                    </label>
+                                </div>
+                                
+                                <!-- Pilihan Cepat Kategori Tugas -->
+                                <div class="flex flex-wrap gap-1.5 mb-2">
+                                    <button type="button" onclick="appendJobDescPreset('Memimpin tim, menyusun target kerja, dan mengambil keputusan operasional harian.')" class="text-[11px] px-2.5 py-1 rounded-lg bg-white hover:bg-brand-50 text-slate-600 hover:text-brand-700 border border-slate-200 transition-colors cursor-pointer">+ Manajerial</button>
+                                    <button type="button" onclick="appendJobDescPreset('Menganalisis data, menyusun laporan terstruktur, dan memastikan akurasi dokumen.')" class="text-[11px] px-2.5 py-1 rounded-lg bg-white hover:bg-brand-50 text-slate-600 hover:text-brand-700 border border-slate-200 transition-colors cursor-pointer">+ Analisis Data</button>
+                                    <button type="button" onclick="appendJobDescPreset('Berkoordinasi dengan klien/pelanggan, membangun relasi, dan menangani keluhan.')" class="text-[11px] px-2.5 py-1 rounded-lg bg-white hover:bg-brand-50 text-slate-600 hover:text-brand-700 border border-slate-200 transition-colors cursor-pointer">+ Pelayanan & SDM</button>
+                                    <button type="button" onclick="appendJobDescPreset('Merancang ide kampanye kreatif, desain visual, atau pengembangan konsep produk baru.')" class="text-[11px] px-2.5 py-1 rounded-lg bg-white hover:bg-brand-50 text-slate-600 hover:text-brand-700 border border-slate-200 transition-colors cursor-pointer">+ Kreatif & Desain</button>
+                                    <button type="button" onclick="appendJobDescPreset('Menjalankan SOP lapangan, pemeliharaan sistem teknis, dan eksekusi target harian.')" class="text-[11px] px-2.5 py-1 rounded-lg bg-white hover:bg-brand-50 text-slate-600 hover:text-brand-700 border border-slate-200 transition-colors cursor-pointer">+ Operasional & Teknis</button>
+                                    <button type="button" onclick="appendJobDescPreset('Melakukan presentasi penawaran, negosiasi bisnis, dan pencapaian target penjualan.')" class="text-[11px] px-2.5 py-1 rounded-lg bg-white hover:bg-brand-50 text-slate-600 hover:text-brand-700 border border-slate-200 transition-colors cursor-pointer">+ Sales & Negosiasi</button>
+                                </div>
+
+                                <textarea id="input-jobdesc" rows="3" placeholder="Tuliskan secara singkat aktivitas harian atau tanggung jawab utama pekerjaan Anda (atau klik pilihan cepat di atas)..."
+                                    class="w-full p-3 rounded-xl bg-white border border-slate-300 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 transition-all resize-y"></textarea>
+                                <p class="text-[11px] text-slate-400 mt-1">Digunakan untuk menganalisis kecocokan gaya kerja MBTI dengan tuntutan peran Anda.</p>
+                            </div>
+
+                            <div class="pt-2">
+                                <button type="submit" class="w-full inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-2xl bg-brand-600 hover:bg-brand-700 active:scale-[0.99] text-white font-semibold text-sm sm:text-base shadow-lg shadow-brand-600/25 transition-all cursor-pointer">
+                                    <span>Mulai Tes Sekarang (<span id="btn-start-q-count">70</span> Soal)</span>
+                                    <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- 2. QUESTION MANAGER SECTION (KUSTOMISASI PERTANYAAN)      -->
+        <!-- ========================================================= -->
+<!-- ... existing code ... -->
+                    <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
+                        <div class="text-xs text-slate-500 flex items-center gap-1.5">
+                            <i data-lucide="keyboard" class="w-3.5 h-3.5 text-slate-400"></i>
+                            <span class="hidden sm:inline">Pintasan: Tekan angka <strong>1–5</strong> untuk menjawab, <strong>Panah Kiri/Kanan</strong> untuk navigasi.</span>
+                            <span class="sm:hidden">Jawaban tersimpan otomatis.</span>
+                        </div>
+                        <button type="button" onclick="confirmResetAnswers()" class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500 hover:text-rose-600 transition-colors cursor-pointer">
+                            <i data-lucide="eraser" class="w-3.5 h-3.5"></i>
+                            <span>Kosongkan Jawaban</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- 4. RESULTS SECTION                                        -->
+        <!-- ========================================================= -->
+        <section id="section-results" class="hidden space-y-6">
+            <!-- Hero Result Card -->
+            <div class="bg-white rounded-3xl p-6 sm:p-10 shadow-sm border border-slate-200/80 relative overflow-hidden print-clean">
+                <div class="absolute top-0 inset-x-0 h-2 bg-gradient-to-r from-brand-600 via-indigo-500 to-sky-500"></div>
+                
+                <!-- Identitas Peserta Banner -->
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-6 mb-6 border-b border-slate-100">
+                    <div class="flex items-center gap-3">
+                        <div class="w-11 h-11 rounded-2xl bg-brand-50 text-brand-700 font-display font-bold text-lg flex items-center justify-center border border-brand-100 shrink-0" id="res-avatar-initials">
+                            PS
+                        </div>
+                        <div>
+                            <div class="text-xs font-medium text-slate-400">Hasil Analisis Mandiri Kepribadian</div>
+                            <div class="font-display font-bold text-base sm:text-lg text-slate-900" id="res-user-name">Nama Peserta</div>
+                            <div class="text-xs font-medium text-brand-600 flex items-center gap-1.5 mt-0.5">
+                                <i data-lucide="briefcase" class="w-3.5 h-3.5"></i>
+                                <span id="res-user-job">Pekerjaan</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="text-xs text-slate-400 sm:text-right">
+                        <div id="res-date">Tanggal Tes</div>
+                        <div id="res-q-total-info" class="font-medium text-slate-500 mt-0.5">Berdasarkan 70 pertanyaan</div>
+                    </div>
+                </div>
+
+                <div class="flex flex-col md:flex-row items-center md:items-start justify-between gap-6">
+                    <div class="text-center md:text-left space-y-2 max-w-2xl">
+                        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-semibold">
+                            <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i>
+                            <span>Analisis Selesai</span>
+                        </div>
+                        <div class="flex flex-wrap items-baseline justify-center md:justify-start gap-3">
+                            <h1 id="res-type-code" class="font-display text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-900">INTJ</h1>
+                            <span id="res-type-title" class="font-display text-xl sm:text-2xl font-bold text-brand-600">Sang Arsitek</span>
+                        </div>
+                        <p id="res-type-tagline" class="text-slate-500 font-medium text-sm sm:text-base italic">"Pemikir imajinatif dan strategis dengan rencana untuk segala hal."</p>
+                        <p id="res-type-summary" class="text-slate-600 text-sm sm:text-base leading-relaxed pt-2">
+                            Deskripsi kepribadian akan muncul di sini.
+                        </p>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="flex flex-wrap md:flex-col items-center justify-center gap-2.5 w-full md:w-auto shrink-0 no-print">
+                        <button type="button" onclick="copyResultText()" class="flex-1 md:w-48 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold shadow-sm transition-all cursor-pointer">
+                            <i data-lucide="copy" class="w-4 h-4"></i>
+                            <span>Salin Hasil</span>
+                        </button>
+                        <button type="button" onclick="exportResultExcel()" class="flex-1 md:w-48 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold shadow-sm transition-all cursor-pointer">
+                            <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
+                            <span>Ekspor Excel</span>
+                        </button>
+                        <button type="button" onclick="downloadResultReport()" class="flex-1 md:w-48 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-sm font-semibold transition-all cursor-pointer">
+                            <i data-lucide="download" class="w-4 h-4"></i>
+                            <span>Unduh Laporan (.txt)</span>
+                        </button>
+                        <button type="button" onclick="window.print()" class="flex-1 md:w-48 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 text-sm font-semibold transition-all cursor-pointer">
+                            <i data-lucide="printer" class="w-4 h-4"></i>
+                            <span>Cetak / PDF</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Analisis Kesesuaian Pekerjaan & Job Desc -->
+            <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-indigo-200/80 bg-gradient-to-br from-white via-white to-indigo-50/40 print-clean">
+                <div class="flex items-start gap-3 mb-4">
+                    <div class="w-10 h-10 rounded-xl bg-brand-600 text-white flex items-center justify-center shrink-0 shadow-sm">
+                        <i data-lucide="briefcase-business" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h2 class="font-display font-bold text-lg text-slate-900">Analisis Kesesuaian Pekerjaan & Peran</h2>
+                        <p class="text-xs sm:text-sm text-slate-500">Evaluasi kecenderungan tipe <strong id="role-fit-mbti-badge" class="text-brand-700">INTJ</strong> terhadap posisi <strong id="role-fit-job-badge" class="text-slate-700">Pekerjaan</strong></p>
+                    </div>
+                </div>
+
+                <div id="res-jobdesc-box" class="hidden mb-5 p-3.5 rounded-2xl bg-slate-100/80 border border-slate-200/80">
+                    <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Job Description yang Dicantumkan:</div>
+                    <p id="res-jobdesc-text" class="text-xs sm:text-sm text-slate-700 italic"></p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="p-4 rounded-2xl bg-emerald-50/60 border border-emerald-200/70">
+                        <div class="flex items-center gap-1.5 text-emerald-700 font-bold text-xs uppercase tracking-wider mb-1.5">
+                            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                            <span>Kekuatan Alami di Peran Ini</span>
+                        </div>
+                        <p id="role-fit-strength" class="text-xs sm:text-sm text-slate-700 leading-relaxed"></p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-amber-50/60 border border-amber-200/70">
+                        <div class="flex items-center gap-1.5 text-amber-700 font-bold text-xs uppercase tracking-wider mb-1.5">
+                            <i data-lucide="alert-triangle" class="w-3.5 h-3.5"></i>
+                            <span>Potensi Tantangan / Burnout</span>
+                        </div>
+                        <p id="role-fit-challenge" class="text-xs sm:text-sm text-slate-700 leading-relaxed"></p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-brand-50/60 border border-brand-200/70">
+                        <div class="flex items-center gap-1.5 text-brand-700 font-bold text-xs uppercase tracking-wider mb-1.5">
+                            <i data-lucide="lightbulb" class="w-3.5 h-3.5"></i>
+                            <span>Strategi Optimasi Kinerja</span>
+                        </div>
+                        <p id="role-fit-strategy" class="text-xs sm:text-sm text-slate-700 leading-relaxed"></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dimension Breakdown Card -->
+            <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200/80 print-clean">
+                <h2 class="font-display font-bold text-lg text-slate-900 mb-6 flex items-center gap-2">
+                    <i data-lucide="bar-chart-3" class="w-5 h-5 text-brand-600"></i>
+                    <span>Rincian Persentase 4 Dimensi</span>
+                </h2>
+                
+                <div id="dimension-bars-container" class="space-y-6">
+                    <!-- Dimension bars injected by JS -->
+                </div>
+            </div>
+
+            <!-- Deep Dive Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Strengths -->
+                <div class="bg-white rounded-3xl p-6 sm:p-7 shadow-sm border border-slate-200/80 print-clean">
+                    <h3 class="font-display font-bold text-base sm:text-lg text-slate-900 mb-4 flex items-center gap-2">
+                        <span class="w-8 h-8 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
+                            <i data-lucide="zap" class="w-4 h-4"></i>
+                        </span>
+                        <span>Kekuatan Utama</span>
+                    </h3>
+                    <ul id="res-strengths" class="space-y-2.5 text-sm text-slate-600"></ul>
+                </div>
+
+                <!-- Growth Areas -->
+                <div class="bg-white rounded-3xl p-6 sm:p-7 shadow-sm border border-slate-200/80 print-clean">
+                    <h3 class="font-display font-bold text-base sm:text-lg text-slate-900 mb-4 flex items-center gap-2">
+                        <span class="w-8 h-8 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center">
+                            <i data-lucide="trending-up" class="w-4 h-4"></i>
+                        </span>
+                        <span>Area Pengembangan Diri</span>
+                    </h3>
+                    <ul id="res-growth" class="space-y-2.5 text-sm text-slate-600"></ul>
+                </div>
+
+                <!-- Work & Communication Style -->
+                <div class="bg-white rounded-3xl p-6 sm:p-7 shadow-sm border border-slate-200/80 print-clean">
+                    <h3 class="font-display font-bold text-base sm:text-lg text-slate-900 mb-4 flex items-center gap-2">
+                        <span class="w-8 h-8 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center">
+                            <i data-lucide="users" class="w-4 h-4"></i>
+                        </span>
+                        <span>Gaya Kerja & Kolaborasi</span>
+                    </h3>
+                    <p id="res-workstyle" class="text-sm text-slate-600 leading-relaxed"></p>
+                </div>
+
+                <!-- Career Recommendations -->
+                <div class="bg-white rounded-3xl p-6 sm:p-7 shadow-sm border border-slate-200/80 print-clean">
+                    <h3 class="font-display font-bold text-base sm:text-lg text-slate-900 mb-4 flex items-center gap-2">
+                        <span class="w-8 h-8 rounded-xl bg-indigo-50 text-brand-600 flex items-center justify-center">
+                            <i data-lucide="compass" class="w-4 h-4"></i>
+                        </span>
+                        <span>Rekomendasi Jalur Karier</span>
+                    </h3>
+                    <div id="res-careers" class="flex flex-wrap gap-2"></div>
+                </div>
+            </div>
+
+            <!-- Retake / New Participant Footer Card -->
+            <div class="bg-slate-900 text-white rounded-3xl p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-4 no-print">
+                <div>
+                    <h3 class="font-display font-bold text-lg">Ingin Menguji Peserta Baru atau Mengulang Tes?</h3>
+                    <p class="text-slate-400 text-sm mt-1">Semua hasil tes tersimpan otomatis di menu <strong>Riwayat</strong> di pojok kanan atas.</p>
+                </div>
+                <button type="button" onclick="confirmRestart()" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-white hover:bg-slate-100 text-slate-900 font-semibold text-sm transition-colors cursor-pointer shrink-0">
+                    Mulai Tes Baru
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-200/80 bg-white py-6 mt-auto">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+            <p>© 2026 MufidPersonaID — Alat Refleksi & Analisis Mandiri Kepribadian MBTI.</p>
+            <p class="text-slate-400 text-center sm:text-right">Catatan: Tes ini merupakan indikator preferensi psikologis untuk pengembangan diri & pemetaan peran, bukan diagnosis klinis.</p>
+        </div>
+    </footer>
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+    <!-- Custom Confirmation Modal -->
+    <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-xl border border-slate-100">
+            <div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center mb-4">
+                <i data-lucide="alert-triangle" class="w-6 h-6"></i>
+            </div>
+            <h3 id="confirm-title" class="font-display font-bold text-lg text-slate-900">Konfirmasi</h3>
+            <p id="confirm-message" class="text-sm text-slate-600 mt-1.5 leading-relaxed">Apakah Anda yakin?</p>
+            <div class="flex items-center justify-end gap-2.5 mt-6">
+                <button type="button" onclick="closeConfirmModal()" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 transition-colors cursor-pointer">Batal</button>
+                <button id="confirm-action-btn" type="button" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-white bg-brand-600 hover:bg-brand-700 transition-colors cursor-pointer">Ya, Lanjutkan</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- History Modal (Riwayat Hasil Tes Peserta) -->
+    <div id="history-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
+        <div class="bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-7 shadow-xl border border-slate-100 max-h-[85vh] flex flex-col">
+            <div class="flex items-center justify-between gap-3 pb-4 border-b border-slate-100">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-10 h-10 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center">
+                        <i data-lucide="history" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-display font-bold text-lg text-slate-900">Riwayat Hasil Tes</h3>
+                        <p class="text-xs text-slate-500">Rekap seluruh asesmen yang tersimpan di perangkat ini</p>
+                    </div>
+                </div>
+                <button type="button" onclick="closeHistoryModal()" class="p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 cursor-pointer">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div id="history-list-container" class="py-4 overflow-y-auto space-y-2.5 flex-grow">
+                <!-- Diisi melalui JavaScript -->
+            </div>
+
+            <div class="pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
+                <button type="button" onclick="confirmClearHistory()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold text-rose-600 hover:bg-rose-50 transition-colors cursor-pointer">
+                    <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                    <span>Hapus Semua Riwayat</span>
+                </button>
+                <div class="flex items-center gap-2">
+                    <button type="button" onclick="exportAllHistoryExcel()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold text-white bg-emerald-600 hover:bg-emerald-700 transition-colors cursor-pointer">
+                        <i data-lucide="file-spreadsheet" class="w-3.5 h-3.5"></i>
+                        <span>Ekspor Semua ke Excel</span>
+                    </button>
+                    <button type="button" onclick="closeHistoryModal()" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition-colors cursor-pointer">
+                        Tutup
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Logic -->
+    <script>
+// ... existing code ...
+        const STORAGE_KEY_QUESTIONS = 'personaid_custom_questions_v2';
+        const STORAGE_KEY_SESSION = 'personaid_active_session_v1';
+        const STORAGE_KEY_HISTORY = 'personaid_test_history_v1';
+        let questions = [];
+// ... existing code ...
+        let currentQuestionIndex = 0;
+        let answers = {}; // { questionId: score (1..5) }
+        let userProfile = {
+            name: '',
+            job: '',
+            jobDesc: '',
+            completedAt: ''
+        };
+        let latestCalculation = null;
+
+        // =========================================================================
+        // 4. INISIALISASI & LOCALSTORAGE PERTANYAAN, SESI & RIWAYAT
+        // =========================================================================
+        function loadQuestionsFromStorage() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY_QUESTIONS);
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    if (Array.isArray(parsed) && parsed.length > 0) {
+                        questions = parsed;
+                        updateQuestionCountBadges();
+                        return;
+                    }
+                }
+            } catch (e) {
+                console.warn('Gagal membaca storage pertanyaan:', e);
+            }
+            questions = JSON.parse(JSON.stringify(defaultQuestions));
+            updateQuestionCountBadges();
+        }
+
+        function saveQuestionsToStorage() {
+            try {
+                localStorage.setItem(STORAGE_KEY_QUESTIONS, JSON.stringify(questions));
+            } catch (e) {
+                console.warn('Gagal menyimpan storage pertanyaan:', e);
+            }
+            updateQuestionCountBadges();
+        }
+
+        function saveActiveSession() {
+            try {
+                if (!userProfile.name && Object.keys(answers).length === 0) return;
+                const payload = {
+                    userProfile,
+                    answers,
+                    currentQuestionIndex,
+                    updatedAt: new Date().toISOString()
+                };
+                localStorage.setItem(STORAGE_KEY_SESSION, JSON.stringify(payload));
+            } catch (e) {
+                console.warn('Gagal menyimpan sesi aktif:', e);
+            }
+        }
+
+        function clearActiveSession() {
+            try {
+                localStorage.removeItem(STORAGE_KEY_SESSION);
+            } catch (e) {
+                console.warn('Gagal menghapus sesi aktif:', e);
+            }
+            checkSavedSessionBanner();
+        }
+
+        function checkSavedSessionBanner() {
+            const banner = document.getElementById('resume-session-banner');
+            const textEl = document.getElementById('resume-session-text');
+            if (!banner || !textEl) return;
+
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY_SESSION);
+                if (!raw) {
+                    banner.classList.add('hidden');
+                    return;
+                }
+                const session = JSON.parse(raw);
+                const answeredCount = session && session.answers ? Object.keys(session.answers).length : 0;
+                if (session && session.userProfile && session.userProfile.name && answeredCount > 0) {
+                    textEl.textContent = `Peserta: ${session.userProfile.name} (${session.userProfile.job || '-'}) • Terjawab ${answeredCount} dari ${questions.length} soal`;
+                    banner.classList.remove('hidden');
+                } else {
+                    banner.classList.add('hidden');
+                }
+            } catch (e) {
+                banner.classList.add('hidden');
+            }
+        }
+
+        function resumeSavedSession() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY_SESSION);
+                if (!raw) return;
+                const session = JSON.parse(raw);
+                userProfile = session.userProfile || { name: '', job: '', jobDesc: '', completedAt: '' };
+                answers = session.answers || {};
+                currentQuestionIndex = Math.min(session.currentQuestionIndex || 0, Math.max(0, questions.length - 1));
+
+                document.getElementById('input-name').value = userProfile.name || '';
+                document.getElementById('input-job').value = userProfile.job || '';
+                document.getElementById('input-jobdesc').value = userProfile.jobDesc || '';
+
+                showSection('quiz');
+                renderQuestion();
+                showToast(`Melanjutkan sesi tes ${userProfile.name}.`, 'info');
+            } catch (e) {
+                showToast('Gagal memuat sesi tersimpan.', 'warning');
+            }
+        }
+
+        function discardSavedSession() {
+            clearActiveSession();
+            showToast('Sesi tes sebelumnya dihapus.', 'info');
+        }
+
+        function getHistoryList() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY_HISTORY);
+                const parsed = raw ? JSON.parse(raw) : [];
+                return Array.isArray(parsed) ? parsed : [];
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function saveResultToHistory(calcResult) {
+            try {
+                const history = getHistoryList();
+                const entry = {
+                    id: Date.now(),
+                    userProfile: { ...userProfile },
+                    calc: calcResult
+                };
+                history.unshift(entry);
+                // Simpan maksimal 100 riwayat terbaru agar tetap ringan
+                localStorage.setItem(STORAGE_KEY_HISTORY, JSON.stringify(history.slice(0, 100)));
+                updateHistoryBadge();
+            } catch (e) {
+                console.warn('Gagal menyimpan riwayat tes:', e);
+            }
+        }
+
+        function updateHistoryBadge() {
+            const badge = document.getElementById('nav-history-count');
+            if (badge) badge.textContent = getHistoryList().length;
+        }
+// ... existing code ...
+        function handleStartTest(event) {
+            event.preventDefault();
+            const nameVal = document.getElementById('input-name').value.trim();
+            const jobVal = document.getElementById('input-job').value.trim();
+            const jobDescVal = document.getElementById('input-jobdesc').value.trim();
+
+            if (!nameVal || !jobVal) {
+                showToast('Harap isi Nama Lengkap dan Pekerjaan Anda terlebih dahulu.', 'warning');
+                return;
+            }
+
+            if (questions.length < 4) {
+                showToast('Minimal harus ada 4 pertanyaan aktif untuk memulai tes.', 'warning');
+                return;
+            }
+
+            userProfile = {
+                name: nameVal,
+                job: jobVal,
+                jobDesc: jobDescVal,
+                completedAt: ''
+            };
+
+            currentQuestionIndex = 0;
+            answers = {};
+            saveActiveSession();
+            showSection('quiz');
+            renderQuestion();
+            showToast(`Selamat mengerjakan tes, ${userProfile.name}!`, 'info');
+        }
+// ... existing code ...
+        function selectAnswer(questionId, value) {
+            answers[questionId] = value;
+            saveActiveSession();
+            renderQuestion();
+
+            // Auto-advance dengan jeda halus jika belum di soal terakhir
+            if (currentQuestionIndex < questions.length - 1) {
+                setTimeout(() => {
+                    if (currentQuestionIndex < questions.length - 1) {
+                        currentQuestionIndex++;
+                        saveActiveSession();
+                        renderQuestion();
+                    }
+                }, 240);
+            }
+        }
+// ... existing code ...
+        function confirmResetAnswers() {
+            openConfirmModal(
+                'Kosongkan Semua Jawaban?',
+                'Seluruh jawaban yang telah Anda pilih pada sesi ini akan dihapus.',
+                () => {
+                    closeConfirmModal();
+                    answers = {};
+                    currentQuestionIndex = 0;
+                    saveActiveSession();
+                    renderQuestion();
+                    showToast('Semua jawaban telah dikosongkan.', 'info');
+                }
+            );
+        }
+
+        function confirmRestart() {
+            openConfirmModal(
+                'Mulai Tes Baru?',
+                'Anda akan kembali ke halaman awal untuk mengisi data peserta baru atau mengulang tes.',
+                () => {
+                    closeConfirmModal();
+                    answers = {};
+                    currentQuestionIndex = 0;
+                    clearActiveSession();
+                    showSection('intro');
+                    checkSavedSessionBanner();
+                }
+            );
+        }
+
+        function confirmGoHome() {
+            const quizVisible = !document.getElementById('section-quiz').classList.contains('hidden');
+            if (quizVisible && Object.keys(answers).length > 0) {
+                openConfirmModal(
+                    'Kembali ke Halaman Awal?',
+                    'Progres jawaban Anda tersimpan otomatis dan dapat dilanjutkan kapan saja.',
+                    () => {
+                        closeConfirmModal();
+                        saveActiveSession();
+                        showSection('intro');
+                        checkSavedSessionBanner();
+                    }
+                );
+            } else {
+                showSection('intro');
+                checkSavedSessionBanner();
+            }
+        }
+// ... existing code ...
+        function calculateAndShowResults() {
+            const unansweredCount = questions.filter(q => answers[q.id] === undefined).length;
+            if (unansweredCount > 0) {
+                const firstUnansweredIdx = questions.findIndex(q => answers[q.id] === undefined);
+                currentQuestionIndex = firstUnansweredIdx;
+                renderQuestion();
+                showToast(`Masih ada ${unansweredCount} pertanyaan belum dijawab. Dialihkan ke soal #${firstUnansweredIdx + 1}.`, 'warning');
+                return;
+            }
+
+            userProfile.completedAt = new Date().toLocaleDateString('id-ID', {
+                day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit'
+            });
+
+            const calc = computeMBTIScores();
+            latestCalculation = calc;
+            clearActiveSession();
+            saveResultToHistory(calc);
+            renderResultsView(calc);
+            showSection('results');
+            showToast('Analisis kepribadian & kesesuaian peran berhasil dibuat!', 'success');
+        }
+
+        function renderResultsView(calc) {
+            const profile = mbtiProfiles[calc.type] || mbtiProfiles['INTJ'];
+
+            // Identitas Peserta di Header Hasil
+            const initials = (userProfile.name || 'PS')
+                .split(' ')
+                .filter(Boolean)
+                .slice(0, 2)
+                .map(n => n[0].toUpperCase())
+                .join('');
+            document.getElementById('res-avatar-initials').textContent = initials || 'PS';
+            document.getElementById('res-user-name').textContent = userProfile.name || 'Peserta';
+            document.getElementById('res-user-job').textContent = userProfile.job || '-';
+            document.getElementById('res-date').textContent = userProfile.completedAt;
+            document.getElementById('res-q-total-info').textContent = `Berdasarkan ${calc.totalQuestions} pertanyaan`;
+
+            // Isi Hero Result
+            document.getElementById('res-type-code').textContent = calc.type;
+            document.getElementById('res-type-title').textContent = profile.title;
+            document.getElementById('res-type-tagline').textContent = `"${profile.tagline}"`;
+            document.getElementById('res-type-summary').textContent = profile.summary;
+
+            // Isi Analisis Kesesuaian Pekerjaan & Job Desc
+            const roleFit = generateRoleFitAnalysis(calc.type, userProfile.job, userProfile.jobDesc);
+            document.getElementById('role-fit-mbti-badge').textContent = calc.type;
+            document.getElementById('role-fit-job-badge').textContent = userProfile.job;
+            document.getElementById('role-fit-strength').textContent = roleFit.strength;
+            document.getElementById('role-fit-challenge').textContent = roleFit.challenge;
+            document.getElementById('role-fit-strategy').textContent = roleFit.strategy;
+
+            const jobDescBox = document.getElementById('res-jobdesc-box');
+            if (userProfile.jobDesc && userProfile.jobDesc.trim().length > 0) {
+                jobDescBox.classList.remove('hidden');
+                document.getElementById('res-jobdesc-text').textContent = `"${userProfile.jobDesc}"`;
+            } else {
+                jobDescBox.classList.add('hidden');
+            }
+
+            // Render Dimension Bars
+            const barsContainer = document.getElementById('dimension-bars-container');
+            barsContainer.innerHTML = '';
+
+            calc.dimensions.forEach(d => {
+                const leftDominant = d.leftPct >= d.rightPct;
+                const row = document.createElement('div');
+                row.className = 'space-y-2';
+                row.innerHTML = `
+                    <div class="flex items-center justify-between text-xs sm:text-sm">
+                        <span class="font-semibold ${leftDominant ? 'text-slate-900' : 'text-slate-400'}">
+                            ${d.leftLabel} (${d.leftCode}) — <strong>${d.leftPct}%</strong>
+                        </span>
+                        <span class="text-xs font-medium text-slate-400 hidden sm:inline">${d.title}</span>
+                        <span class="font-semibold ${!leftDominant ? 'text-slate-900' : 'text-slate-400'}">
+                            <strong>${d.rightPct}%</strong> — ${d.rightLabel} (${d.rightCode})
+                        </span>
+                    </div>
+                    <div class="w-full h-3.5 bg-slate-100 rounded-full overflow-hidden flex p-0.5 border border-slate-200/70">
+                        <div class="${leftDominant ? d.colorLeft : 'bg-slate-300'} h-full rounded-l-full transition-all duration-700" style="width: ${d.leftPct}%"></div>
+                        <div class="${!leftDominant ? d.colorRight : 'bg-slate-300'} h-full rounded-r-full transition-all duration-700" style="width: ${d.rightPct}%"></div>
+                    </div>
+                `;
+                barsContainer.appendChild(row);
+            });
+
+            // Strengths
+            const strengthsList = document.getElementById('res-strengths');
+            strengthsList.innerHTML = profile.strengths.map(item => `
+                <li class="flex items-start gap-2.5">
+                    <i data-lucide="check" class="w-4 h-4 text-emerald-500 shrink-0 mt-0.5"></i>
+                    <span>${item}</span>
+                </li>
+            `).join('');
+
+            // Growth Areas
+            const growthList = document.getElementById('res-growth');
+            growthList.innerHTML = profile.growth.map(item => `
+                <li class="flex items-start gap-2.5">
+                    <i data-lucide="arrow-up-right" class="w-4 h-4 text-amber-500 shrink-0 mt-0.5"></i>
+                    <span>${item}</span>
+                </li>
+            `).join('');
+
+            // Work Style
+            document.getElementById('res-workstyle').textContent = profile.workstyle;
+
+            // Careers
+            const careersContainer = document.getElementById('res-careers');
+            careersContainer.innerHTML = profile.careers.map(career => `
+                <span class="px-3.5 py-1.5 rounded-xl bg-indigo-50/80 text-brand-700 border border-indigo-100 text-xs sm:text-sm font-medium">
+                    ${career}
+                </span>
+            `).join('');
+
+            lucide.createIcons();
+        }
+// ... existing code ...
+        function downloadResultReport() {
+            const text = buildReportText();
+            const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            const typeCode = document.getElementById('res-type-code').textContent;
+            const safeName = (userProfile.name || 'Peserta').replace(/[^a-zA-Z0-9]/g, '_');
+            a.href = url;
+            a.download = `Hasil_MBTI_${safeName}_${typeCode}.txt`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast('File laporan hasil tes berhasil diunduh!', 'success');
+        }
+
+        function exportResultExcel() {
+            if (!latestCalculation) return;
+            if (typeof XLSX === 'undefined') {
+                showToast('Library Excel belum siap. Gunakan opsi Unduh Laporan (.txt).', 'warning');
+                return;
+            }
+            const profile = mbtiProfiles[latestCalculation.type] || mbtiProfiles['INTJ'];
+            const roleFit = generateRoleFitAnalysis(latestCalculation.type, userProfile.job, userProfile.jobDesc);
+            const dims = latestCalculation.dimensions;
+
+            const rows = [
+                {
+                    'Nama Peserta': userProfile.name,
+                    'Pekerjaan / Jabatan': userProfile.job,
+                    'Job Description': userProfile.jobDesc || '-',
+                    'Tanggal Tes': userProfile.completedAt,
+                    'Tipe MBTI': latestCalculation.type,
+                    'Julukan': profile.title,
+                    'Extraversion (E %)': dims[0].leftPct,
+                    'Introversion (I %)': dims[0].rightPct,
+                    'Sensing (S %)': dims[1].leftPct,
+                    'Intuition (N %)': dims[1].rightPct,
+                    'Thinking (T %)': dims[2].leftPct,
+                    'Feeling (F %)': dims[2].rightPct,
+                    'Judging (J %)': dims[3].leftPct,
+                    'Perceiving (P %)': dims[3].rightPct,
+                    'Kekuatan di Peran': roleFit.strength,
+                    'Potensi Tantangan': roleFit.challenge,
+                    'Strategi Optimasi': roleFit.strategy
+                }
+            ];
+
+            const worksheet = XLSX.utils.json_to_sheet(rows);
+            const workbook = XLSX.utils.book_new();
+            XLSX.utils.book_append_sheet(workbook, worksheet, 'Hasil MBTI');
+            const safeName = (userProfile.name || 'Peserta').replace(/[^a-zA-Z0-9]/g, '_');
+            XLSX.writeFile(workbook, `Hasil_MBTI_${safeName}_${latestCalculation.type}.xlsx`);
+            showToast('Hasil tes berhasil diekspor ke Excel (.xlsx)!', 'success');
+        }
+
+        // =========================================================================
+        // 10. RIWAYAT HASIL TES (HISTORY MODAL)
+        // =========================================================================
+        function openHistoryModal() {
+            renderHistoryList();
+            const modal = document.getElementById('history-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            lucide.createIcons();
+        }
+
+        function closeHistoryModal() {
+            const modal = document.getElementById('history-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function renderHistoryList() {
+            const container = document.getElementById('history-list-container');
+            const history = getHistoryList();
+
+            if (history.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-10 px-4 bg-slate-50 rounded-2xl border border-dashed border-slate-200">
+                        <p class="text-sm font-semibold text-slate-700">Belum ada riwayat hasil tes</p>
+                        <p class="text-xs text-slate-500 mt-1">Selesaikan satu sesi tes untuk menyimpan hasilnya secara otomatis di sini.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = history.map((item, index) => {
+                const profile = mbtiProfiles[item.calc.type] || { title: '' };
+                return `
+                    <div class="p-3.5 rounded-2xl bg-slate-50 hover:bg-slate-100/80 border border-slate-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition-colors">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <span class="px-3 py-1.5 rounded-xl bg-brand-600 text-white font-display font-extrabold text-sm shrink-0">
+                                ${item.calc.type}
+                            </span>
+                            <div class="min-w-0">
+                                <div class="font-bold text-sm text-slate-900 truncate">${escapeHtml(item.userProfile.name)} <span class="text-xs font-medium text-brand-600">(${profile.title})</span></div>
+                                <div class="text-xs text-slate-500 truncate">${escapeHtml(item.userProfile.job)} • ${escapeHtml(item.userProfile.completedAt || '')}</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-1.5 shrink-0 self-end sm:self-center">
+                            <button type="button" onclick="viewHistoryItem(${index})" class="px-3 py-1.5 rounded-xl bg-white hover:bg-brand-50 text-brand-600 border border-slate-200 text-xs font-semibold cursor-pointer">
+                                Lihat Hasil
+                            </button>
+                            <button type="button" onclick="deleteHistoryItem(${index})" title="Hapus" class="p-1.5 rounded-xl text-slate-400 hover:text-rose-600 hover:bg-rose-50 cursor-pointer">
+                                <i data-lucide="trash-2" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            lucide.createIcons();
+        }
+
+        function viewHistoryItem(index) {
+            const history = getHistoryList();
+            const item = history[index];
+            if (!item) return;
+
+            userProfile = { ...item.userProfile };
+            latestCalculation = item.calc;
+            closeHistoryModal();
+            renderResultsView(item.calc);
+            showSection('results');
+            showToast(`Menampilkan hasil tes ${userProfile.name}.`, 'info');
+        }
+
+        function deleteHistoryItem(index) {
+            const history = getHistoryList();
+            history.splice(index, 1);
+            localStorage.setItem(STORAGE_KEY_HISTORY, JSON.stringify(history));
+            updateHistoryBadge();
+            renderHistoryList();
+            showToast('Item riwayat dihapus.', 'info');
+        }
+
+        function confirmClearHistory() {
+            const history = getHistoryList();
+            if (history.length === 0) return;
+            openConfirmModal(
+                'Hapus Semua Riwayat Tes?',
+                `Seluruh ${history.length} data hasil tes yang tersimpan di perangkat ini akan dihapus permanen.`,
+                () => {
+                    closeConfirmModal();
+                    localStorage.removeItem(STORAGE_KEY_HISTORY);
+                    updateHistoryBadge();
+                    renderHistoryList();
+                    showToast('Semua riwayat tes telah dihapus.', 'success');
+                }
+            );
+        }
+
+        function exportAllHistoryExcel() {
+            const history = getHistoryList();
+            if (history.length === 0) {
+                showToast('Belum ada data riwayat untuk diekspor.', 'warning');
+                return;
+            }
+            if (typeof XLSX === 'undefined') {
+                showToast('Library Excel belum tersedia.', 'warning');
+                return;
+            }
+
+            const rows = history.map((item, idx) => {
+                const profile = mbtiProfiles[item.calc.type] || { title: '' };
+                const dims = item.calc.dimensions;
+                return {
+                    'No': idx + 1,
+                    'Nama Peserta': item.userProfile.name,
+                    'Pekerjaan / Jabatan': item.userProfile.job,
+                    'Job Description': item.userProfile.jobDesc || '-',
+                    'Tanggal Tes': item.userProfile.completedAt,
+                    'Tipe MBTI': item.calc.type,
+                    'Julukan': profile.title,
+                    'E (%)': dims[0].leftPct,
+                    'I (%)': dims[0].rightPct,
+                    'S (%)': dims[1].leftPct,
+                    'N (%)': dims[1].rightPct,
+                    'T (%)': dims[2].leftPct,
+                    'F (%)': dims[2].rightPct,
+                    'J (%)': dims[3].leftPct,
+                    'P (%)': dims[3].rightPct
+                };
+            });
+
+            const worksheet = XLSX.utils.json_to_sheet(rows);
+            const workbook = XLSX.utils.book_new();
+            XLSX.utils.book_append_sheet(workbook, worksheet, 'Rekap Riwayat MBTI');
+            XLSX.writeFile(workbook, `Rekap_Riwayat_Tes_MBTI_${new Date().toISOString().slice(0, 10)}.xlsx`);
+            showToast(`Berhasil mengekspor ${history.length} data riwayat ke Excel!`, 'success');
+        }
+
+        // =========================================================================
+        // 11. PINTASAN KEYBOARD (1-5 UNTUK JAWAB, PANAH UNTUK NAVIGASI)
+        // =========================================================================
+        document.addEventListener('keydown', function(e) {
+            const quizSection = document.getElementById('section-quiz');
+            if (!quizSection || quizSection.classList.contains('hidden')) return;
+
+            const activeTag = document.activeElement ? document.activeElement.tagName : '';
+            if (activeTag === 'INPUT' || activeTag === 'TEXTAREA' || activeTag === 'SELECT') return;
+
+            const q = questions[currentQuestionIndex];
+            if (!q) return;
+
+            if (['1', '2', '3', '4', '5'].includes(e.key)) {
+                const scoreMap = { '1': 5, '2': 4, '3': 3, '4': 2, '5': 1 };
+                selectAnswer(q.id, scoreMap[e.key]);
+            } else if (e.key === 'ArrowRight') {
+                nextQuestion();
+            } else if (e.key === 'ArrowLeft') {
+                prevQuestion();
+            }
+        });
+
+        // Boot Aplikasi saat halaman siap
+        window.onload = function () {
+            loadQuestionsFromStorage();
+            updateHistoryBadge();
+            checkSavedSessionBanner();
+            lucide.createIcons();
+        };
+    </script>
+</body>
+</html>
