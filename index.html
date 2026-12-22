@@ -78,16 +78,31 @@
             </div>
             
             <div class="flex items-center gap-2">
-                <button type="button" onclick="openHistoryModal()" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-slate-600 hover:text-brand-600 transition-colors px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-brand-50 border border-slate-200/80 cursor-pointer">
+                <!-- Tombol Donasi Publik -->
+                <a id="nav-donation-link" href="#donation-section" onclick="handleDonationClick(event)" target="_blank" rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-rose-600 hover:text-rose-700 transition-colors px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200/80 cursor-pointer">
+                    <i data-lucide="heart" class="w-4 h-4 fill-rose-500 text-rose-500"></i>
+                    <span>Donasi</span>
+                </a>
+
+                <!-- Tombol Khusus Admin (Muncul setelah login admin) -->
+                <button id="btn-nav-history" type="button" onclick="openHistoryModal()" class="hidden items-center gap-1.5 text-xs sm:text-sm font-medium text-slate-600 hover:text-brand-600 transition-colors px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-brand-50 border border-slate-200/80 cursor-pointer">
                     <i data-lucide="history" class="w-4 h-4 text-brand-600"></i>
-                    <span class="hidden sm:inline">Riwayat</span>
+                    <span class="hidden sm:inline">Rekap Peserta</span>
                     <span id="nav-history-count" class="px-1.5 py-0.5 text-[11px] font-bold rounded-md bg-white text-slate-700 border border-slate-200">0</span>
                 </button>
-                <button type="button" onclick="openQuestionManager()" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-slate-600 hover:text-brand-600 transition-colors px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-brand-50 border border-slate-200/80 cursor-pointer">
-                    <i data-lucide="sliders-horizontal" class="w-4 h-4 text-brand-600"></i>
-                    <span class="hidden sm:inline">Kelola Soal</span>
-                    <span id="nav-q-count" class="px-1.5 py-0.5 text-[11px] font-bold rounded-md bg-brand-600 text-white">70</span>
+                <button id="btn-nav-admin-panel" type="button" onclick="openAdminPanel()" class="hidden items-center gap-1.5 text-xs sm:text-sm font-semibold text-amber-800 hover:text-amber-900 transition-colors px-3 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 border border-amber-300 cursor-pointer">
+                    <i data-lucide="shield-check" class="w-4 h-4 text-amber-700"></i>
+                    <span>Panel Admin</span>
                 </button>
+
+                <!-- Tombol Login Admin (Untuk publik / akses admin) -->
+                <button id="btn-nav-admin-login" type="button" onclick="openAdminLoginModal()" title="Akses Khusus Admin"
+                    class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500 hover:text-slate-800 transition-colors px-2.5 py-1.5 rounded-xl hover:bg-slate-100 border border-transparent hover:border-slate-200 cursor-pointer">
+                    <i data-lucide="lock" class="w-3.5 h-3.5"></i>
+                    <span class="hidden sm:inline">Admin</span>
+                </button>
+
                 <button id="btn-nav-restart" type="button" onclick="confirmRestart()" class="hidden items-center gap-1.5 text-xs sm:text-sm font-medium text-slate-600 hover:text-brand-600 transition-colors px-3 py-1.5 rounded-xl hover:bg-slate-100 cursor-pointer">
                     <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
                     <span class="hidden sm:inline">Ulangi Tes</span>
@@ -100,9 +115,9 @@
     <main class="flex-grow max-w-5xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-10">
 
         <!-- ========================================================= -->
-        <!-- 1. INTRO & DATA PESERTA SECTION                             -->
+        <!-- 1. INTRO & DATA PESERTA SECTION (TAMPILAN PUBLIK)         -->
         <!-- ========================================================= -->
-        <section id="section-intro" class="space-y-8">
+        <section id="section-intro" class="space-y-6">
             <div class="bg-white rounded-3xl p-6 sm:p-10 shadow-sm border border-slate-200/80 relative overflow-hidden">
                 <div class="absolute -top-24 -right-24 w-64 h-64 bg-brand-50 rounded-full blur-3xl opacity-80 pointer-events-none"></div>
                 <div class="absolute -bottom-24 -left-24 w-64 h-64 bg-sky-50 rounded-full blur-3xl opacity-80 pointer-events-none"></div>
@@ -168,20 +183,20 @@
                             </div>
                         </div>
 
-                        <!-- Info Status Pertanyaan Aktif -->
-                        <div class="bg-slate-50/90 border border-slate-200/80 rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-left">
+                        <!-- Info Status Pertanyaan Aktif (Publik hanya melihat jumlah soal, tanpa tombol edit) -->
+                        <div class="bg-slate-50/90 border border-slate-200/80 rounded-2xl p-4 flex items-center justify-between gap-3 text-left">
                             <div class="flex items-center gap-3">
                                 <div class="w-10 h-10 rounded-xl bg-brand-100 text-brand-600 flex items-center justify-center shrink-0">
                                     <i data-lucide="list-checks" class="w-5 h-5"></i>
                                 </div>
                                 <div>
-                                    <div class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Set Pertanyaan Aktif</div>
-                                    <div class="text-sm font-bold text-slate-800" id="intro-q-status">70 Pertanyaan Revisi Terbaru</div>
+                                    <div class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Instrumen Asesmen</div>
+                                    <div class="text-sm font-bold text-slate-800" id="intro-q-status">70 Pertanyaan Standar MBTI</div>
                                 </div>
                             </div>
-                            <button type="button" onclick="openQuestionManager()" class="w-full sm:w-auto px-3.5 py-2 rounded-xl bg-white hover:bg-brand-50 text-brand-600 border border-slate-200 hover:border-brand-200 text-xs font-semibold transition-colors cursor-pointer shrink-0">
-                                Kelola / Impor Soal
-                            </button>
+                            <span class="px-3 py-1 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200/70 text-xs font-semibold shrink-0">
+                                Gratis & Mandiri
+                            </span>
                         </div>
                     </div>
 
@@ -251,46 +266,74 @@
                     </div>
                 </div>
             </div>
+
+            <!-- Banner Donasi Publik di Halaman Awal -->
+            <div id="donation-section" class="bg-gradient-to-r from-rose-50 via-white to-amber-50 rounded-3xl p-5 sm:p-6 border border-rose-200/80 shadow-xs flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div class="flex items-start sm:items-center gap-3.5 text-center sm:text-left">
+                    <div class="w-11 h-11 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center shrink-0 mx-auto sm:mx-0">
+                        <i data-lucide="heart-handshake" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-display font-bold text-sm sm:text-base text-slate-900" id="donation-banner-title">Dukung Pengembangan MufidPersonaID</h3>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-0.5" id="donation-banner-desc">Aplikasi ini disediakan gratis untuk publik. Dukungan donasi Anda membantu kami mengembangkan fitur asesmen yang lebih lengkap.</p>
+                    </div>
+                </div>
+                <a id="intro-donation-btn" href="#" target="_blank" rel="noopener noreferrer" onclick="handleDonationClick(event)"
+                    class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition-all cursor-pointer shrink-0">
+                    <i data-lucide="coffee" class="w-4 h-4"></i>
+                    <span>Donasi Sekarang</span>
+                </a>
+            </div>
         </section>
 
         <!-- ========================================================= -->
-        <!-- 2. QUESTION MANAGER SECTION (KUSTOMISASI PERTANYAAN)      -->
+        <!-- 2. PANEL KHUSUS ADMIN (TERLINDUNGI AKSES ADMIN)           -->
         <!-- ========================================================= -->
         <section id="section-manager" class="hidden space-y-6">
-            <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200/80">
+            <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-amber-200/90">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-100">
                     <div>
-                        <button type="button" onclick="showSection('intro')" class="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-600 hover:text-brand-700 mb-2 cursor-pointer">
-                            <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
-                            <span>Kembali ke Halaman Awal</span>
-                        </button>
-                        <h2 class="font-display text-2xl font-extrabold text-slate-900">Kelola Bank Pertanyaan MBTI</h2>
-                        <p class="text-xs sm:text-sm text-slate-500 mt-1">Tambah, edit, hapus, atau impor daftar pertanyaan tes Anda sendiri (mendukung Excel, CSV, TXT, JSON).</p>
+                        <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[11px] font-bold uppercase tracking-wider mb-2">
+                            <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+                            <span>Mode Administrator Aktif</span>
+                        </div>
+                        <h2 class="font-display text-2xl font-extrabold text-slate-900">Panel Kontrol Admin MufidPersonaID</h2>
+                        <p class="text-xs sm:text-sm text-slate-500 mt-1">Kelola bank pertanyaan, konfigurasi tautan donasi, rekap data peserta, dan keamanan akses admin.</p>
                     </div>
                     <div class="flex flex-wrap items-center gap-2">
-                        <button type="button" onclick="confirmResetDefaultQuestions()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition-colors cursor-pointer">
-                            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
-                            <span>Reset Bawaan (70)</span>
+                        <button type="button" onclick="logoutAdmin()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-semibold transition-colors cursor-pointer">
+                            <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+                            <span>Keluar Mode Admin</span>
                         </button>
                         <button type="button" onclick="showSection('intro')" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold shadow-sm transition-colors cursor-pointer">
-                            <i data-lucide="check" class="w-3.5 h-3.5"></i>
-                            <span>Selesai & Gunakan</span>
+                            <i data-lucide="eye" class="w-3.5 h-3.5"></i>
+                            <span>Lihat Tampilan Publik</span>
                         </button>
                     </div>
                 </div>
 
-                <!-- Tab Switcher: Daftar & Tambah Manual vs Impor Massal -->
-                <div class="flex items-center gap-2 mt-6 mb-5 border-b border-slate-200 pb-3">
+                <!-- Tab Switcher Admin -->
+                <div class="flex flex-wrap items-center gap-2 mt-6 mb-5 border-b border-slate-200 pb-3">
                     <button type="button" id="tab-btn-manual" onclick="switchManagerTab('manual')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-brand-600 text-white cursor-pointer">
-                        Daftar & Tambah Soal (<span id="manager-q-count">70</span>)
+                        Bank Soal (<span id="manager-q-count">70</span>)
                     </button>
                     <button type="button" id="tab-btn-import" onclick="switchManagerTab('import')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 cursor-pointer">
-                        Impor Massal (Excel / CSV / Teks)
+                        Impor Massal Soal
+                    </button>
+                    <button type="button" id="tab-btn-settings" onclick="switchManagerTab('settings')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 cursor-pointer">
+                        Pengaturan Donasi & Keamanan
                     </button>
                 </div>
 
                 <!-- Tab 1: Form Tambah/Edit + Daftar Soal -->
                 <div id="manager-tab-manual" class="space-y-6">
+                    <div class="flex justify-end">
+                        <button type="button" onclick="confirmResetDefaultQuestions()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition-colors cursor-pointer">
+                            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                            <span>Reset ke 70 Soal Bawaan</span>
+                        </button>
+                    </div>
+
                     <form id="question-form" onsubmit="handleSaveQuestion(event)" class="bg-slate-50 p-4 sm:p-5 rounded-2xl border border-slate-200/80 space-y-4">
                         <div class="flex items-center justify-between">
                             <h3 id="q-form-title" class="text-sm font-bold text-slate-800">Tambah Pertanyaan Baru</h3>
@@ -373,6 +416,57 @@
                             Ganti Seluruh Bank Soal
                         </button>
                     </div>
+                </div>
+
+                <!-- Tab 3: Pengaturan Donasi & Keamanan Admin -->
+                <div id="manager-tab-settings" class="hidden space-y-6">
+                    <form onsubmit="handleSaveAdminSettings(event)" class="space-y-6">
+                        <!-- Konfigurasi Link Donasi -->
+                        <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200/80 space-y-4">
+                            <div class="flex items-center gap-2 text-slate-900 font-bold text-sm">
+                                <i data-lucide="heart" class="w-4 h-4 text-rose-600"></i>
+                                <span>Pengaturan Link Donasi Publik</span>
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-600 mb-1">URL / Tautan Donasi (Saweria, Trakteer, Sociabuzz, QRIS, dll.)</label>
+                                    <input type="url" id="setting-donation-url" required placeholder="https://saweria.co/mufidpersonaid"
+                                        class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-500">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-600 mb-1">Judul Ajakan Donasi</label>
+                                    <input type="text" id="setting-donation-title" required placeholder="Dukung Pengembangan MufidPersonaID"
+                                        class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-500">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Deskripsi Singkat Donasi</label>
+                                <input type="text" id="setting-donation-desc" required placeholder="Aplikasi ini disediakan gratis untuk publik..."
+                                    class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-500">
+                            </div>
+                        </div>
+
+                        <!-- Ubah PIN Akses Admin -->
+                        <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200/80 space-y-4">
+                            <div class="flex items-center gap-2 text-slate-900 font-bold text-sm">
+                                <i data-lucide="key-round" class="w-4 h-4 text-amber-600"></i>
+                                <span>Keamanan Akses Admin</span>
+                            </div>
+                            <div class="max-w-md">
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">PIN / Kata Sandi Admin Baru (Kosongkan jika tidak ingin mengubah)</label>
+                                <input type="password" id="setting-admin-pin" minlength="4" placeholder="Minimal 4 karakter..."
+                                    class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-500">
+                                <p class="text-[11px] text-slate-400 mt-1">PIN standar awal: <code class="bg-white px-1.5 py-0.5 rounded border border-slate-200 text-slate-600">mufid2026</code></p>
+                            </div>
+                        </div>
+
+                        <div class="flex justify-end">
+                            <button type="submit" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold shadow-sm cursor-pointer">
+                                <i data-lucide="save" class="w-4 h-4"></i>
+                                <span>Simpan Semua Pengaturan Admin</span>
+                            </button>
+                        </div>
+                    </form>
                 </div>
             </div>
         </section>
@@ -529,6 +623,24 @@
                 </div>
             </div>
 
+            <!-- Kartu Apresiasi & Donasi di Halaman Hasil -->
+            <div class="bg-gradient-to-r from-rose-50 via-white to-indigo-50 rounded-3xl p-5 sm:p-6 border border-rose-200/80 shadow-xs flex flex-col sm:flex-row items-center justify-between gap-4 no-print">
+                <div class="flex items-start sm:items-center gap-3.5 text-center sm:text-left">
+                    <div class="w-11 h-11 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center shrink-0 mx-auto sm:mx-0">
+                        <i data-lucide="heart" class="w-5 h-5 fill-rose-500"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-display font-bold text-sm sm:text-base text-slate-900">Merasa Hasil Analisis Ini Bermanfaat?</h3>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Bantu kami menjaga layanan <strong>MufidPersonaID</strong> tetap gratis dan terus menghadirkan fitur pengembangan karier terbaru.</p>
+                    </div>
+                </div>
+                <a id="result-donation-btn" href="#" target="_blank" rel="noopener noreferrer" onclick="handleDonationClick(event)"
+                    class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition-all cursor-pointer shrink-0">
+                    <i data-lucide="heart-handshake" class="w-4 h-4"></i>
+                    <span>Kirim Donasi Dukungan</span>
+                </a>
+            </div>
+
             <!-- Analisis Kesesuaian Pekerjaan & Job Desc -->
             <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-indigo-200/80 bg-gradient-to-br from-white via-white to-indigo-50/40 print-clean">
                 <div class="flex items-start gap-3 mb-4">
@@ -633,8 +745,8 @@
             <!-- Retake / New Participant Footer Card -->
             <div class="bg-slate-900 text-white rounded-3xl p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-4 no-print">
                 <div>
-                    <h3 class="font-display font-bold text-lg">Ingin Menguji Peserta Baru atau Mengulang Tes?</h3>
-                    <p class="text-slate-400 text-sm mt-1">Semua hasil tes tersimpan otomatis di menu <strong>Riwayat</strong> di pojok kanan atas.</p>
+                    <h3 class="font-display font-bold text-lg">Ingin Mengulang Tes Kepribadian?</h3>
+                    <p class="text-slate-400 text-sm mt-1">Pastikan Anda sudah menyalin atau mengunduh hasil analisis di atas sebelum memulai sesi baru.</p>
                 </div>
                 <button type="button" onclick="confirmRestart()" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-white hover:bg-slate-100 text-slate-900 font-semibold text-sm transition-colors cursor-pointer shrink-0">
                     Mulai Tes Baru
@@ -648,12 +760,40 @@
     <footer class="border-t border-slate-200/80 bg-white py-6 mt-auto">
         <div class="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
             <p>© 2026 MufidPersonaID — Alat Refleksi & Analisis Mandiri Kepribadian MBTI.</p>
-            <p class="text-slate-400 text-center sm:text-right">Catatan: Tes ini merupakan indikator preferensi psikologis untuk pengembangan diri & pemetaan peran, bukan diagnosis klinis.</p>
+            <div class="flex flex-wrap items-center justify-center sm:justify-end gap-4">
+                <a id="footer-donation-link" href="#" target="_blank" rel="noopener noreferrer" onclick="handleDonationClick(event)" class="inline-flex items-center gap-1 font-semibold text-rose-600 hover:text-rose-700">
+                    <i data-lucide="heart" class="w-3.5 h-3.5 fill-rose-500"></i>
+                    <span>Donasi Pengembangan Fitur</span>
+                </a>
+                <span class="text-slate-300 hidden sm:inline">|</span>
+                <p class="text-slate-400 text-center sm:text-right">Indikator preferensi psikologis, bukan diagnosis klinis.</p>
+            </div>
         </div>
     </footer>
 
     <!-- Toast Notification Container -->
     <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+    <!-- Admin Login Modal -->
+    <div id="admin-login-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-xl border border-slate-100">
+            <div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center mb-4">
+                <i data-lucide="shield-alert" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-display font-bold text-lg text-slate-900">Akses Khusus Administrator</h3>
+            <p class="text-xs sm:text-sm text-slate-500 mt-1">Masukkan PIN Admin untuk mengelola bank soal, tautan donasi, dan rekap peserta.</p>
+            <form onsubmit="handleAdminLogin(event)" class="mt-4 space-y-4">
+                <div>
+                    <input type="password" id="admin-pin-input" required placeholder="Masukkan PIN Admin..."
+                        class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-500">
+                </div>
+                <div class="flex items-center justify-end gap-2">
+                    <button type="button" onclick="closeAdminLoginModal()" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 cursor-pointer">Batal</button>
+                    <button type="submit" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-white bg-brand-600 hover:bg-brand-700 cursor-pointer">Masuk Admin</button>
+                </div>
+            </form>
+        </div>
+    </div>
 
     <!-- Custom Confirmation Modal -->
     <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
@@ -960,7 +1100,18 @@
         const STORAGE_KEY_QUESTIONS = 'mufidpersonaid_custom_questions_v1';
         const STORAGE_KEY_SESSION = 'mufidpersonaid_active_session_v1';
         const STORAGE_KEY_HISTORY = 'mufidpersonaid_test_history_v1';
+        const STORAGE_KEY_ADMIN_CFG = 'mufidpersonaid_admin_config_v1';
+        const SESSION_ADMIN_AUTH = 'mufidpersonaid_is_admin_auth';
 
+        const defaultAdminConfig = {
+            pin: 'mufid2026',
+            donationUrl: 'https://saweria.co/mufidpersonaid',
+            donationTitle: 'Dukung Pengembangan MufidPersonaID',
+            donationDesc: 'Aplikasi ini disediakan gratis untuk publik. Dukungan donasi Anda membantu kami mengembangkan fitur asesmen yang lebih lengkap.'
+        };
+
+        let adminConfig = { ...defaultAdminConfig };
+        let isAdminAuthenticated = false;
         let questions = [];
         let currentQuestionIndex = 0;
         let answers = {}; // { questionId: score (1..5) }
@@ -974,8 +1125,143 @@
         let latestCalculation = null;
 
         // =========================================================================
-        // 5. INISIALISASI & LOCALSTORAGE PERTANYAAN, SESI & RIWAYAT
+        // 5. INISIALISASI, ADMIN AUTH & KONFIGURASI DONASI
         // =========================================================================
+        function loadAdminConfig() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY_ADMIN_CFG);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    adminConfig = { ...defaultAdminConfig, ...parsed };
+                }
+            } catch (e) {
+                adminConfig = { ...defaultAdminConfig };
+            }
+            isAdminAuthenticated = sessionStorage.getItem(SESSION_ADMIN_AUTH) === 'true';
+            applyDonationConfigToUI();
+            updateAdminUIState();
+        }
+
+        function applyDonationConfigToUI() {
+            const links = ['nav-donation-link', 'intro-donation-btn', 'result-donation-btn', 'footer-donation-link'];
+            links.forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.href = adminConfig.donationUrl || '#';
+            });
+            const titleEl = document.getElementById('donation-banner-title');
+            const descEl = document.getElementById('donation-banner-desc');
+            if (titleEl) titleEl.textContent = adminConfig.donationTitle;
+            if (descEl) descEl.textContent = adminConfig.donationDesc;
+        }
+
+        function handleDonationClick(event) {
+            if (!adminConfig.donationUrl || adminConfig.donationUrl === '#') {
+                event.preventDefault();
+                showToast('Tautan donasi belum dikonfigurasi oleh Admin.', 'info');
+            }
+        }
+
+        function updateAdminUIState() {
+            const btnHistory = document.getElementById('btn-nav-history');
+            const btnAdminPanel = document.getElementById('btn-nav-admin-panel');
+            const btnAdminLogin = document.getElementById('btn-nav-admin-login');
+
+            if (isAdminAuthenticated) {
+                if (btnHistory) { btnHistory.classList.remove('hidden'); btnHistory.classList.add('inline-flex'); }
+                if (btnAdminPanel) { btnAdminPanel.classList.remove('hidden'); btnAdminPanel.classList.add('inline-flex'); }
+                if (btnAdminLogin) { btnAdminLogin.classList.add('hidden'); btnAdminLogin.classList.remove('inline-flex'); }
+            } else {
+                if (btnHistory) { btnHistory.classList.add('hidden'); btnHistory.classList.remove('inline-flex'); }
+                if (btnAdminPanel) { btnAdminPanel.classList.add('hidden'); btnAdminPanel.classList.remove('inline-flex'); }
+                if (btnAdminLogin) { btnAdminLogin.classList.remove('hidden'); btnAdminLogin.classList.add('inline-flex'); }
+            }
+        }
+
+        function openAdminLoginModal() {
+            if (isAdminAuthenticated) {
+                openAdminPanel();
+                return;
+            }
+            const modal = document.getElementById('admin-login-modal');
+            const input = document.getElementById('admin-pin-input');
+            input.value = '';
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            setTimeout(() => input.focus(), 100);
+            lucide.createIcons();
+        }
+
+        function closeAdminLoginModal() {
+            const modal = document.getElementById('admin-login-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function handleAdminLogin(event) {
+            event.preventDefault();
+            const entered = document.getElementById('admin-pin-input').value.trim();
+            if (entered === adminConfig.pin) {
+                isAdminAuthenticated = true;
+                sessionStorage.setItem(SESSION_ADMIN_AUTH, 'true');
+                closeAdminLoginModal();
+                updateAdminUIState();
+                openAdminPanel();
+                showToast('Berhasil masuk sebagai Administrator.', 'success');
+            } else {
+                showToast('PIN Admin salah. Akses ditolak.', 'warning');
+            }
+        }
+
+        function logoutAdmin() {
+            isAdminAuthenticated = false;
+            sessionStorage.removeItem(SESSION_ADMIN_AUTH);
+            updateAdminUIState();
+            showSection('intro');
+            showToast('Anda telah keluar dari mode Administrator.', 'info');
+        }
+
+        function openAdminPanel() {
+            if (!isAdminAuthenticated) {
+                openAdminLoginModal();
+                return;
+            }
+            document.getElementById('setting-donation-url').value = adminConfig.donationUrl;
+            document.getElementById('setting-donation-title').value = adminConfig.donationTitle;
+            document.getElementById('setting-donation-desc').value = adminConfig.donationDesc;
+            document.getElementById('setting-admin-pin').value = '';
+
+            showSection('manager');
+            switchManagerTab('manual');
+            renderManagerQuestionList();
+        }
+
+        function handleSaveAdminSettings(event) {
+            event.preventDefault();
+            if (!isAdminAuthenticated) return;
+
+            const newUrl = document.getElementById('setting-donation-url').value.trim();
+            const newTitle = document.getElementById('setting-donation-title').value.trim();
+            const newDesc = document.getElementById('setting-donation-desc').value.trim();
+            const newPin = document.getElementById('setting-admin-pin').value.trim();
+
+            adminConfig.donationUrl = newUrl || defaultAdminConfig.donationUrl;
+            adminConfig.donationTitle = newTitle || defaultAdminConfig.donationTitle;
+            adminConfig.donationDesc = newDesc || defaultAdminConfig.donationDesc;
+            if (newPin.length >= 4) {
+                adminConfig.pin = newPin;
+            }
+
+            try {
+                localStorage.setItem(STORAGE_KEY_ADMIN_CFG, JSON.stringify(adminConfig));
+            } catch (e) {
+                console.warn('Gagal menyimpan pengaturan admin:', e);
+            }
+
+            document.getElementById('setting-admin-pin').value = '';
+            applyDonationConfigToUI();
+            showToast('Pengaturan donasi dan keamanan admin berhasil disimpan!', 'success');
+        }
+
         function loadQuestionsFromStorage() {
             try {
                 const saved = localStorage.getItem(STORAGE_KEY_QUESTIONS);
@@ -1015,8 +1301,8 @@
             if (managerCount) managerCount.textContent = count;
             if (introStatus) {
                 introStatus.textContent = count === 70
-                    ? '70 Pertanyaan Revisi Terbaru'
-                    : `${count} Pertanyaan Kustom Aktif`;
+                    ? '70 Pertanyaan Standar MBTI'
+                    : `${count} Pertanyaan Aktif`;
             }
         }
 
@@ -1126,104 +1412,39 @@
         }
 
         // =========================================================================
-        // 6. NAVIGASI HALAMAN & FORM DATA PESERTA
-        // =========================================================================
-        function showSection(sectionName) {
-            const sections = ['intro', 'manager', 'quiz', 'results'];
-            sections.forEach(sec => {
-                const el = document.getElementById(`section-${sec}`);
-                if (el) {
-                    if (sec === sectionName) {
-                        el.classList.remove('hidden');
-                    } else {
-                        el.classList.add('hidden');
-                    }
-                }
-            });
-
-            const btnRestart = document.getElementById('btn-nav-restart');
-            if (btnRestart) {
-                if (sectionName === 'quiz' || sectionName === 'results') {
-                    btnRestart.classList.remove('hidden');
-                    btnRestart.classList.add('inline-flex');
-                } else {
-                    btnRestart.classList.add('hidden');
-                    btnRestart.classList.remove('inline-flex');
-                }
-            }
-
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-            lucide.createIcons();
-        }
-
-        function appendJobDescPreset(text) {
-            const textarea = document.getElementById('input-jobdesc');
-            if (!textarea) return;
-            const current = textarea.value.trim();
-            if (!current) {
-                textarea.value = text;
-            } else if (!current.includes(text)) {
-                textarea.value = `${current} ${text}`;
-            }
-            textarea.focus();
-        }
-
-        function handleStartTest(event) {
-            event.preventDefault();
-            const nameVal = document.getElementById('input-name').value.trim();
-            const jobVal = document.getElementById('input-job').value.trim();
-            const jobDescVal = document.getElementById('input-jobdesc').value.trim();
-
-            if (!nameVal || !jobVal) {
-                showToast('Harap isi Nama Lengkap dan Pekerjaan Anda terlebih dahulu.', 'warning');
-                return;
-            }
-
-            if (questions.length < 4) {
-                showToast('Minimal harus ada 4 pertanyaan aktif untuk memulai tes.', 'warning');
-                return;
-            }
-
-            userProfile = {
-                name: nameVal,
-                job: jobVal,
-                jobDesc: jobDescVal,
-                completedAt: ''
-            };
-
-            currentQuestionIndex = 0;
-            answers = {};
-            saveActiveSession();
-            showSection('quiz');
-            renderQuestion();
-            showToast(`Selamat mengerjakan tes, ${userProfile.name}!`, 'info');
-        }
-
-        // =========================================================================
-        // 7. KELOLA BANK PERTANYAAN (TAMBAH / EDIT / HAPUS / IMPOR)
+        // 7. KELOLA BANK PERTANYAAN (KHUSUS ADMIN)
         // =========================================================================
         function openQuestionManager() {
-            showSection('manager');
-            switchManagerTab('manual');
-            renderManagerQuestionList();
+            openAdminPanel();
         }
 
         function switchManagerTab(tabName) {
             const manualTab = document.getElementById('manager-tab-manual');
             const importTab = document.getElementById('manager-tab-import');
+            const settingsTab = document.getElementById('manager-tab-settings');
             const btnManual = document.getElementById('tab-btn-manual');
             const btnImport = document.getElementById('tab-btn-import');
+            const btnSettings = document.getElementById('tab-btn-settings');
+
+            const activeClass = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-brand-600 text-white cursor-pointer';
+            const inactiveClass = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 cursor-pointer';
+
+            manualTab.classList.add('hidden');
+            importTab.classList.add('hidden');
+            settingsTab.classList.add('hidden');
+            btnManual.className = inactiveClass;
+            btnImport.className = inactiveClass;
+            btnSettings.className = inactiveClass;
 
             if (tabName === 'manual') {
                 manualTab.classList.remove('hidden');
-                importTab.classList.add('hidden');
-                btnManual.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-brand-600 text-white cursor-pointer';
-                btnImport.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 cursor-pointer';
-            } else {
-                manualTab.classList.add('hidden');
+                btnManual.className = activeClass;
+            } else if (tabName === 'import') {
                 importTab.classList.remove('hidden');
-                btnImport.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-brand-600 text-white cursor-pointer';
-                btnManual.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 cursor-pointer';
+                btnImport.className = activeClass;
+            } else if (tabName === 'settings') {
+                settingsTab.classList.remove('hidden');
+                btnSettings.className = activeClass;
             }
         }
 
@@ -1463,477 +1684,13 @@
         }
 
         // =========================================================================
-        // 8. RENDER & INTERAKSI KUESIONER
-        // =========================================================================
-        function getDimensionLabel(pole) {
-            if (pole === 'E' || pole === 'I') return 'Dimensi 1: Sumber Energi (E / I)';
-            if (pole === 'S' || pole === 'N') return 'Dimensi 2: Pola Informasi (S / N)';
-            if (pole === 'T' || pole === 'F') return 'Dimensi 3: Pengambilan Keputusan (T / F)';
-            return 'Dimensi 4: Gaya Kerja & Struktur (J / P)';
-        }
-
-        function renderQuestion() {
-            const total = questions.length;
-            if (total === 0) return;
-            if (currentQuestionIndex >= total) currentQuestionIndex = total - 1;
-            if (currentQuestionIndex < 0) currentQuestionIndex = 0;
-
-            const q = questions[currentQuestionIndex];
-            const answeredCount = questions.filter(item => answers[item.id] !== undefined).length;
-            const pct = Math.round((answeredCount / total) * 100);
-
-            document.getElementById('quiz-progress-label').textContent = `Soal ${currentQuestionIndex + 1} dari ${total}`;
-            document.getElementById('quiz-participant-badge').textContent = `Peserta: ${userProfile.name}`;
-            document.getElementById('quiz-answered-count').textContent = `${answeredCount} / ${total} Terjawab`;
-            document.getElementById('quiz-progress-pct').textContent = `${pct}%`;
-            document.getElementById('quiz-progress-bar').style.width = `${pct}%`;
-
-            document.getElementById('question-dim-badge').textContent = getDimensionLabel(q.pole);
-            document.getElementById('question-text').textContent = q.text;
-
-            // Render Likert Options
-            const optionsContainer = document.getElementById('likert-options-container');
-            const selectedVal = answers[q.id];
-
-            optionsContainer.innerHTML = likertScale.map(opt => {
-                const isSelected = selectedVal === opt.value;
-                return `
-                    <button type="button" onclick="selectAnswer(${q.id}, ${opt.value})"
-                        class="w-full text-left p-3.5 sm:p-4 rounded-2xl border transition-all flex items-center justify-between gap-3 cursor-pointer ${
-                            isSelected
-                                ? 'bg-brand-50/90 border-brand-600 ring-2 ring-brand-600/20 text-brand-900 shadow-xs'
-                                : 'bg-white hover:bg-slate-50 border-slate-200 text-slate-700'
-                        }">
-                        <div class="flex items-center gap-3.5">
-                            <span class="w-7 h-7 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 ${
-                                isSelected ? 'bg-brand-600 text-white' : 'bg-slate-100 text-slate-500'
-                            }">${opt.keyHint}</span>
-                            <div>
-                                <div class="font-semibold text-sm sm:text-base">${opt.label}</div>
-                                <div class="text-xs ${isSelected ? 'text-brand-700' : 'text-slate-400'}">${opt.sub}</div>
-                            </div>
-                        </div>
-                        <div class="w-5 h-5 rounded-full border-2 flex items-center justify-center shrink-0 ${
-                            isSelected ? 'border-brand-600 bg-brand-600' : 'border-slate-300'
-                        }">
-                            ${isSelected ? '<span class="w-2 h-2 rounded-full bg-white"></span>' : ''}
-                        </div>
-                    </button>
-                `;
-            }).join('');
-
-            // Prev / Next / Finish buttons
-            const btnPrev = document.getElementById('btn-prev-q');
-            const btnNext = document.getElementById('btn-next-q');
-            const btnFinish = document.getElementById('btn-finish-quiz');
-
-            btnPrev.disabled = currentQuestionIndex === 0;
-
-            if (currentQuestionIndex === total - 1) {
-                btnNext.classList.add('hidden');
-                btnFinish.classList.remove('hidden');
-                btnFinish.classList.add('inline-flex');
-            } else {
-                btnNext.classList.remove('hidden');
-                btnFinish.classList.add('hidden');
-                btnFinish.classList.remove('inline-flex');
-            }
-
-            // Render Question Navigation Grid
-            const navGrid = document.getElementById('question-nav-grid');
-            navGrid.innerHTML = questions.map((item, idx) => {
-                const isCurrent = idx === currentQuestionIndex;
-                const isAnswered = answers[item.id] !== undefined;
-                let btnStyle = 'bg-slate-100 text-slate-500 hover:bg-slate-200';
-                if (isCurrent) {
-                    btnStyle = 'bg-brand-600 text-white ring-2 ring-brand-600/30 font-bold';
-                } else if (isAnswered) {
-                    btnStyle = 'bg-emerald-500 text-white font-semibold';
-                }
-                return `
-                    <button type="button" onclick="jumpToQuestion(${idx})"
-                        class="h-8 rounded-lg text-xs transition-all cursor-pointer ${btnStyle}">
-                        ${idx + 1}
-                    </button>
-                `;
-            }).join('');
-        }
-
-        function selectAnswer(questionId, value) {
-            answers[questionId] = value;
-            saveActiveSession();
-            renderQuestion();
-
-            if (currentQuestionIndex < questions.length - 1) {
-                setTimeout(() => {
-                    if (currentQuestionIndex < questions.length - 1) {
-                        currentQuestionIndex++;
-                        saveActiveSession();
-                        renderQuestion();
-                    }
-                }, 220);
-            }
-        }
-
-        function prevQuestion() {
-            if (currentQuestionIndex > 0) {
-                currentQuestionIndex--;
-                saveActiveSession();
-                renderQuestion();
-            }
-        }
-
-        function nextQuestion() {
-            if (currentQuestionIndex < questions.length - 1) {
-                currentQuestionIndex++;
-                saveActiveSession();
-                renderQuestion();
-            }
-        }
-
-        function jumpToQuestion(index) {
-            currentQuestionIndex = index;
-            saveActiveSession();
-            renderQuestion();
-        }
-
-        // =========================================================================
-        // 9. PERHITUNGAN SKOR MBTI & ANALISIS KESESUAIAN PERAN
-        // =========================================================================
-        function computeMBTIScores() {
-            const poleScores = { E: 0, I: 0, S: 0, N: 0, T: 0, F: 0, J: 0, P: 0 };
-            const oppositeMap = { E: 'I', I: 'E', S: 'N', N: 'S', T: 'F', F: 'T', J: 'P', P: 'J' };
-
-            questions.forEach(q => {
-                const val = Number(answers[q.id] || 3);
-                const pole = q.pole;
-                const opp = oppositeMap[pole];
-                // Skala 1..5 -> poin ke kutub utama (val - 1) dan kutub lawan (5 - val)
-                poleScores[pole] += (val - 1);
-                poleScores[opp] += (5 - val);
-            });
-
-            function calcPair(leftCode, rightCode, leftLabel, rightLabel, title, colorLeft, colorRight) {
-                const lRaw = poleScores[leftCode];
-                const rRaw = poleScores[rightCode];
-                const sum = lRaw + rRaw;
-                let leftPct = sum === 0 ? 50 : Math.round((lRaw / sum) * 100);
-                let rightPct = 100 - leftPct;
-                const winner = leftPct >= rightPct ? leftCode : rightCode;
-
-                return {
-                    title,
-                    leftCode,
-                    rightCode,
-                    leftLabel,
-                    rightLabel,
-                    leftPct,
-                    rightPct,
-                    winner,
-                    colorLeft,
-                    colorRight
-                };
-            }
-
-            const dimEI = calcPair('E', 'I', 'Extraversion', 'Introversion', 'Sumber Energi', 'bg-brand-600', 'bg-indigo-500');
-            const dimSN = calcPair('S', 'N', 'Sensing', 'Intuition', 'Pola Informasi', 'bg-emerald-600', 'bg-teal-500');
-            const dimTF = calcPair('T', 'F', 'Thinking', 'Feeling', 'Pengambilan Keputusan', 'bg-amber-500', 'bg-orange-500');
-            const dimJP = calcPair('J', 'P', 'Judging', 'Perceiving', 'Gaya Kerja & Struktur', 'bg-rose-500', 'bg-pink-500');
-
-            const type = `${dimEI.winner}${dimSN.winner}${dimTF.winner}${dimJP.winner}`;
-
-            return {
-                type,
-                totalQuestions: questions.length,
-                dimensions: [dimEI, dimSN, dimTF, dimJP]
-            };
-        }
-
-        function generateRoleFitAnalysis(mbtiType, job, jobDesc) {
-            const contextText = `${job} ${jobDesc}`.toLowerCase();
-            const isE = mbtiType[0] === 'E';
-            const isS = mbtiType[1] === 'S';
-            const isT = mbtiType[2] === 'T';
-            const isJ = mbtiType[3] === 'J';
-
-            const isLeadership = /manajer|manager|supervisor|lead|kepala|direktur|koordinator|memimpin/.test(contextText);
-            const isAnalytical = /data|analisis|analis|keuangan|finance|audit|akuntansi|laporan|it|sistem|engineer/.test(contextText);
-            const isPeople = /hr|sdm|pelayanan|service|klien|pelanggan|sales|negosiasi|marketing|humas|guru|trainer/.test(contextText);
-            const isCreative = /kreatif|desain|design|konten|kampanye|konsep|produk|inovasi/.test(contextText);
-
-            let strength = '';
-            let challenge = '';
-            let strategy = '';
-
-            if (isLeadership) {
-                strength = isT && isJ
-                    ? `Kombinasi ${mbtiType} memberi ketegasan, struktur target yang jelas, dan objektivitas kuat untuk memimpin posisi ${job}.`
-                    : `Tipe ${mbtiType} membawa pendekatan kepemimpinan yang ${isE ? 'komunikatif dan menggerakkan tim' : 'reflektif dan mendalam'} dalam peran ${job}.`;
-                challenge = isJ
-                    ? 'Perubahan mendadak di lapangan atau anggota tim yang kurang disiplin berpotensi memicu stres jika tidak dikelola.'
-                    : 'Menjaga konsistensi pengawasan detail administratif harian dapat terasa menguras energi.';
-                strategy = 'Gunakan jadwal evaluasi mingguan yang terukur dan delegasikan detail rutin sesuai kekuatan masing-masing anggota tim.';
-            } else if (isAnalytical) {
-                strength = isS && isT
-                    ? `Preferensi ${mbtiType} sangat selaras dengan tuntutan akurasi data, logika sistematis, dan ketelitian tinggi pada posisi ${job}.`
-                    : `Tipe ${mbtiType} mampu melihat pola dan makna di balik data secara ${isN ? 'konseptual dan strategis' : 'teliti dan terstruktur'}.`;
-                challenge = isE
-                    ? 'Pekerjaan analisis individu dalam durasi panjang tanpa interaksi diskusi dapat terasa monoton.'
-                    : 'Tuntutan presentasi mendadak atau rapat beruntun dapat menguras fokus mendalam Anda.';
-                strategy = 'Blokir waktu fokus (deep work) tanpa gangguan untuk pengolahan data, lalu siapkan ringkasan poin utama sebelum rapat koordinasi.';
-            } else if (isPeople) {
-                strength = isE || !isT
-                    ? `Karakter ${mbtiType} memudahkan Anda membangun kepercayaan, empati, dan komunikasi efektif dengan klien maupun tim di posisi ${job}.`
-                    : `Tipe ${mbtiType} memberikan solusi yang objektif, terstruktur, dan dapat diandalkan saat menangani kebutuhan klien pada peran ${job}.`;
-                challenge = !isE
-                    ? 'Interaksi intensif dengan banyak orang sepanjang hari membutuhkan jeda pemulihan energi agar tidak mengalami kelelahan sosial.'
-                    : 'Menangani dokumen tindak lanjut setelah pertemuan sering kali terasa lebih berat dibanding sesi komunikasinya.';
-                strategy = 'Jadwalkan jeda singkat di antara sesi pertemuan intensif dan gunakan template catatan tindak lanjut agar setiap komitmen tercatat rapi.';
-            } else if (isCreative) {
-                strength = isN
-                    ? `Preferensi Intuitif pada ${mbtiType} menjadi modal utama dalam menghasilkan ide segar, konsep orisinal, dan eksplorasi visual di posisi ${job}.`
-                    : `Tipe ${mbtiType} unggul dalam menerjemahkan ide kreatif menjadi eksekusi nyata yang rapi, praktis, dan tepat sasaran.`;
-                challenge = !isJ
-                    ? 'Menjaga tenggat waktu revisi berulang atau aturan teknis yang terlalu kaku dapat menghambat aliran ide Anda.'
-                    : 'Ketidakpastian arahan awal proyek dapat membuat Anda merasa kurang nyaman sebelum kerangka kerja terbentuk.';
-                strategy = 'Bagi proses kreatif menjadi dua tahap terpisah: sesi eksplorasi bebas terlebih dahulu, diikuti sesi penyuntingan sesuai tenggat waktu.';
-            } else {
-                strength = `Sebagai ${mbtiType}, Anda membawa keunggulan alami berupa ${isJ ? 'keteraturan dan ketuntasan kerja' : 'keluwesan dan adaptabilitas'} serta pendekatan ${isT ? 'logis-objektif' : 'empatik-kolaboratif'} dalam menjalankan peran ${job}.`;
-                challenge = `Tugas yang menuntut gaya berlawanan secara terus-menerus—seperti ${isE ? 'bekerja terisolasi terlalu lama' : 'rapat intensif tanpa jeda'} atau ${isJ ? 'perubahan mendadak tanpa struktur' : 'rutinitas kaku berulang'}—dapat memicu kejenuhan.`;
-                strategy = 'Selaraskan ritme harian Anda dengan memprioritaskan tugas paling menantang pada jam energi puncak, serta komunikasikan ekspektasi kerja secara jelas dengan tim.';
-            }
-
-            return { strength, challenge, strategy };
-        }
-
-        function calculateAndShowResults() {
-            const unansweredCount = questions.filter(q => answers[q.id] === undefined).length;
-            if (unansweredCount > 0) {
-                const firstUnansweredIdx = questions.findIndex(q => answers[q.id] === undefined);
-                currentQuestionIndex = firstUnansweredIdx;
-                renderQuestion();
-                showToast(`Masih ada ${unansweredCount} pertanyaan belum dijawab. Dialihkan ke soal #${firstUnansweredIdx + 1}.`, 'warning');
-                return;
-            }
-
-            userProfile.completedAt = new Date().toLocaleDateString('id-ID', {
-                day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit'
-            });
-
-            const calc = computeMBTIScores();
-            latestCalculation = calc;
-            clearActiveSession();
-            saveResultToHistory(calc);
-            renderResultsView(calc);
-            showSection('results');
-            showToast('Analisis kepribadian & kesesuaian peran berhasil dibuat!', 'success');
-        }
-
-        function renderResultsView(calc) {
-            const profile = mbtiProfiles[calc.type] || mbtiProfiles['INTJ'];
-
-            const initials = (userProfile.name || 'PS')
-                .split(' ')
-                .filter(Boolean)
-                .slice(0, 2)
-                .map(n => n[0].toUpperCase())
-                .join('');
-            document.getElementById('res-avatar-initials').textContent = initials || 'PS';
-            document.getElementById('res-user-name').textContent = userProfile.name || 'Peserta';
-            document.getElementById('res-user-job').textContent = userProfile.job || '-';
-            document.getElementById('res-date').textContent = userProfile.completedAt;
-            document.getElementById('res-q-total-info').textContent = `Berdasarkan ${calc.totalQuestions} pertanyaan`;
-
-            document.getElementById('res-type-code').textContent = calc.type;
-            document.getElementById('res-type-title').textContent = profile.title;
-            document.getElementById('res-type-tagline').textContent = `"${profile.tagline}"`;
-            document.getElementById('res-type-summary').textContent = profile.summary;
-
-            const roleFit = generateRoleFitAnalysis(calc.type, userProfile.job, userProfile.jobDesc);
-            document.getElementById('role-fit-mbti-badge').textContent = calc.type;
-            document.getElementById('role-fit-job-badge').textContent = userProfile.job;
-            document.getElementById('role-fit-strength').textContent = roleFit.strength;
-            document.getElementById('role-fit-challenge').textContent = roleFit.challenge;
-            document.getElementById('role-fit-strategy').textContent = roleFit.strategy;
-
-            const jobDescBox = document.getElementById('res-jobdesc-box');
-            if (userProfile.jobDesc && userProfile.jobDesc.trim().length > 0) {
-                jobDescBox.classList.remove('hidden');
-                document.getElementById('res-jobdesc-text').textContent = `"${userProfile.jobDesc}"`;
-            } else {
-                jobDescBox.classList.add('hidden');
-            }
-
-            const barsContainer = document.getElementById('dimension-bars-container');
-            barsContainer.innerHTML = '';
-
-            calc.dimensions.forEach(d => {
-                const leftDominant = d.leftPct >= d.rightPct;
-                const row = document.createElement('div');
-                row.className = 'space-y-2';
-                row.innerHTML = `
-                    <div class="flex items-center justify-between text-xs sm:text-sm">
-                        <span class="font-semibold ${leftDominant ? 'text-slate-900' : 'text-slate-400'}">
-                            ${d.leftLabel} (${d.leftCode}) — <strong>${d.leftPct}%</strong>
-                        </span>
-                        <span class="text-xs font-medium text-slate-400 hidden sm:inline">${d.title}</span>
-                        <span class="font-semibold ${!leftDominant ? 'text-slate-900' : 'text-slate-400'}">
-                            <strong>${d.rightPct}%</strong> — ${d.rightLabel} (${d.rightCode})
-                        </span>
-                    </div>
-                    <div class="w-full h-3.5 bg-slate-100 rounded-full overflow-hidden flex p-0.5 border border-slate-200/70">
-                        <div class="${leftDominant ? d.colorLeft : 'bg-slate-300'} h-full rounded-l-full transition-all duration-700" style="width: ${d.leftPct}%"></div>
-                        <div class="${!leftDominant ? d.colorRight : 'bg-slate-300'} h-full rounded-r-full transition-all duration-700" style="width: ${d.rightPct}%"></div>
-                    </div>
-                `;
-                barsContainer.appendChild(row);
-            });
-
-            document.getElementById('res-strengths').innerHTML = profile.strengths.map(item => `
-                <li class="flex items-start gap-2.5">
-                    <i data-lucide="check" class="w-4 h-4 text-emerald-500 shrink-0 mt-0.5"></i>
-                    <span>${item}</span>
-                </li>
-            `).join('');
-
-            document.getElementById('res-growth').innerHTML = profile.growth.map(item => `
-                <li class="flex items-start gap-2.5">
-                    <i data-lucide="arrow-up-right" class="w-4 h-4 text-amber-500 shrink-0 mt-0.5"></i>
-                    <span>${item}</span>
-                </li>
-            `).join('');
-
-            document.getElementById('res-workstyle').textContent = profile.workstyle;
-
-            document.getElementById('res-careers').innerHTML = profile.careers.map(career => `
-                <span class="px-3.5 py-1.5 rounded-xl bg-indigo-50/80 text-brand-700 border border-indigo-100 text-xs sm:text-sm font-medium">
-                    ${career}
-                </span>
-            `).join('');
-
-            lucide.createIcons();
-        }
-
-        // =========================================================================
-        // 10. EKSPOR, SALIN, UNDUH & RIWAYAT
-        // =========================================================================
-        function buildReportText() {
-            if (!latestCalculation) return '';
-            const profile = mbtiProfiles[latestCalculation.type] || mbtiProfiles['INTJ'];
-            const roleFit = generateRoleFitAnalysis(latestCalculation.type, userProfile.job, userProfile.jobDesc);
-            const dims = latestCalculation.dimensions;
-
-            return [
-                '====================================================',
-                'LAPORAN ANALISIS MANDIRI KEPRIBADIAN MBTI',
-                'MufidPersonaID — MUFID Talent & Performance Solutions',
-                '====================================================',
-                `Nama Peserta   : ${userProfile.name}`,
-                `Pekerjaan      : ${userProfile.job}`,
-                `Job Desc       : ${userProfile.jobDesc || '-'}`,
-                `Tanggal Tes    : ${userProfile.completedAt}`,
-                '----------------------------------------------------',
-                `TIPE KEPRIBADIAN: ${latestCalculation.type} (${profile.title})`,
-                `"${profile.tagline}"`,
-                '',
-                'RINCIAN PERSENTASE DIMENSI:',
-                `- ${dims[0].leftLabel} (${dims[0].leftCode}): ${dims[0].leftPct}%  vs  ${dims[0].rightLabel} (${dims[0].rightCode}): ${dims[0].rightPct}%`,
-                `- ${dims[1].leftLabel} (${dims[1].leftCode}): ${dims[1].leftPct}%  vs  ${dims[1].rightLabel} (${dims[1].rightCode}): ${dims[1].rightPct}%`,
-                `- ${dims[2].leftLabel} (${dims[2].leftCode}): ${dims[2].leftPct}%  vs  ${dims[2].rightLabel} (${dims[2].rightCode}): ${dims[2].rightPct}%`,
-                `- ${dims[3].leftLabel} (${dims[3].leftCode}): ${dims[3].leftPct}%  vs  ${dims[3].rightLabel} (${dims[3].rightCode}): ${dims[3].rightPct}%`,
-                '',
-                'RINGKASAN KARAKTER:',
-                profile.summary,
-                '',
-                'ANALISIS KESESUAIAN PEKERJAAN & PERAN:',
-                `+ Kekuatan Alami   : ${roleFit.strength}`,
-                `! Potensi Tantangan: ${roleFit.challenge}`,
-                `* Strategi Optimasi: ${roleFit.strategy}`,
-                '',
-                'KEKUATAN UTAMA:',
-                ...profile.strengths.map(s => `- ${s}`),
-                '',
-                'AREA PENGEMBANGAN DIRI:',
-                ...profile.growth.map(g => `- ${g}`),
-                '',
-                'GAYA KERJA & KOLABORASI:',
-                profile.workstyle,
-                '',
-                `REKOMENDASI KARIER: ${profile.careers.join(', ')}`,
-                '===================================================='
-            ].join('\n');
-        }
-
-        function copyResultText() {
-            const text = buildReportText();
-            if (!text) return;
-            navigator.clipboard.writeText(text).then(() => {
-                showToast('Hasil analisis berhasil disalin ke clipboard!', 'success');
-            }).catch(() => {
-                showToast('Gagal menyalin otomatis. Gunakan fitur Unduh Laporan.', 'warning');
-            });
-        }
-
-        function downloadResultReport() {
-            const text = buildReportText();
-            const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            const typeCode = document.getElementById('res-type-code').textContent;
-            const safeName = (userProfile.name || 'Peserta').replace(/[^a-zA-Z0-9]/g, '_');
-            a.href = url;
-            a.download = `Hasil_MBTI_${safeName}_${typeCode}.txt`;
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-            URL.revokeObjectURL(url);
-            showToast('File laporan hasil tes berhasil diunduh!', 'success');
-        }
-
-        function exportResultExcel() {
-            if (!latestCalculation) return;
-            if (typeof XLSX === 'undefined') {
-                showToast('Library Excel belum siap. Gunakan opsi Unduh Laporan (.txt).', 'warning');
-                return;
-            }
-            const profile = mbtiProfiles[latestCalculation.type] || mbtiProfiles['INTJ'];
-            const roleFit = generateRoleFitAnalysis(latestCalculation.type, userProfile.job, userProfile.jobDesc);
-            const dims = latestCalculation.dimensions;
-
-            const rows = [
-                {
-                    'Nama Peserta': userProfile.name,
-                    'Pekerjaan / Jabatan': userProfile.job,
-                    'Job Description': userProfile.jobDesc || '-',
-                    'Tanggal Tes': userProfile.completedAt,
-                    'Tipe MBTI': latestCalculation.type,
-                    'Julukan': profile.title,
-                    'Extraversion (E %)': dims[0].leftPct,
-                    'Introversion (I %)': dims[0].rightPct,
-                    'Sensing (S %)': dims[1].leftPct,
-                    'Intuition (N %)': dims[1].rightPct,
-                    'Thinking (T %)': dims[2].leftPct,
-                    'Feeling (F %)': dims[2].rightPct,
-                    'Judging (J %)': dims[3].leftPct,
-                    'Perceiving (P %)': dims[3].rightPct,
-                    'Kekuatan di Peran': roleFit.strength,
-                    'Potensi Tantangan': roleFit.challenge,
-                    'Strategi Optimasi': roleFit.strategy
-                }
-            ];
-
-            const worksheet = XLSX.utils.json_to_sheet(rows);
-            const workbook = XLSX.utils.book_new();
-            XLSX.utils.book_append_sheet(workbook, worksheet, 'Hasil MBTI');
-            const safeName = (userProfile.name || 'Peserta').replace(/[^a-zA-Z0-9]/g, '_');
-            XLSX.writeFile(workbook, `Hasil_MBTI_${safeName}_${latestCalculation.type}.xlsx`);
-            showToast('Hasil tes berhasil diekspor ke Excel (.xlsx)!', 'success');
-        }
-
-        // =========================================================================
-        // 11. RIWAYAT HASIL TES (HISTORY MODAL)
+        // 11. RIWAYAT HASIL TES (KHUSUS ADMIN)
         // =========================================================================
         function openHistoryModal() {
+            if (!isAdminAuthenticated) {
+                openAdminLoginModal();
+                return;
+            }
             renderHistoryList();
             const modal = document.getElementById('history-modal');
             modal.classList.remove('hidden');
@@ -2191,6 +1948,7 @@
 
         // Boot Aplikasi saat halaman siap
         window.onload = function () {
+            loadAdminConfig();
             loadQuestionsFromStorage();
             updateHistoryBadge();
             checkSavedSessionBanner();
