@@ -1,4 +1,27 @@
-<!-- ... existing code ... -->
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MufidPersonaID — Analisis Mandiri Tes Kepribadian MBTI</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- SheetJS untuk baca & ekspor Excel (.xlsx) -->
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
                     colors: {
                         brand: {
                             50: '#eef2ff',
@@ -40,17 +63,12 @@
     <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-slate-200/80">
         <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
             <div class="flex items-center gap-3 cursor-pointer" onclick="confirmGoHome()">
-                <!-- Logo MUFID Talent & Performance Solutions (Vektor SVG Presisi) -->
+                <!-- Logo MUFID Talent & Performance Solutions -->
                 <svg class="h-9 sm:h-10 w-auto shrink-0" viewBox="0 0 650 185" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="MUFID Talent & Performance Solutions">
-                    <!-- Lingkaran Merah Atas -->
                     <circle cx="128" cy="36" r="30" fill="#FF0000"/>
-                    <!-- Bentuk Gelombang Huruf M Merah -->
                     <path d="M30 140 L76 74 C90 54 115 54 130 72 L134 77 C140 84 148 84 154 77 L166 63 C184 42 215 44 231 66 L246 87 C264 112 252 148 222 156 C204 161 185 153 175 137 L164 120 C159 112 148 112 142 119 L126 139 C110 158 81 156 68 135 L66 132 L54 149 C44 164 23 166 11 154 C1 144 0 128 9 116 L30 140 Z" fill="#FF0000"/>
-                    <!-- Teks Utama MUFID -->
                     <text x="285" y="102" fill="#0A0A0A" font-family="'Plus Jakarta Sans', 'Inter', sans-serif" font-weight="900" font-size="94" letter-spacing="4">MUFID</text>
-                    <!-- Subjudul -->
                     <text x="288" y="137" fill="#0A0A0A" font-family="'Plus Jakarta Sans', 'Inter', sans-serif" font-weight="800" font-size="20.5" letter-spacing="0.8">TALENT &amp; PERFORMANCE SOLUTIONS</text>
-                    <!-- Tagline -->
                     <text x="288" y="167" fill="#334155" font-family="'Inter', sans-serif" font-weight="400" font-size="18.5" letter-spacing="0.2">Building Competence, Improving Performance</text>
                 </svg>
                 <div class="border-l border-slate-200 pl-3 flex flex-col justify-center">
@@ -89,7 +107,7 @@
                 <div class="absolute -top-24 -right-24 w-64 h-64 bg-brand-50 rounded-full blur-3xl opacity-80 pointer-events-none"></div>
                 <div class="absolute -bottom-24 -left-24 w-64 h-64 bg-sky-50 rounded-full blur-3xl opacity-80 pointer-events-none"></div>
 
-                <!-- Banner Lanjutkan Sesi Tes Tersimpan (muncul otomatis jika ada sesi belum selesai) -->
+                <!-- Banner Lanjutkan Sesi Tes Tersimpan -->
                 <div id="resume-session-banner" class="hidden relative z-10 mb-6 bg-amber-50 border border-amber-200 rounded-2xl p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
                     <div class="flex items-start sm:items-center gap-3">
                         <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
@@ -111,7 +129,7 @@
                 </div>
 
                 <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-                    <!-- Kolom Kiri: Deskripsi & Dimensi -->
+                    <!-- Kolom Kiri -->
                     <div class="lg:col-span-6 space-y-5 text-center lg:text-left">
                         <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-50 text-brand-700 text-xs font-semibold tracking-wide uppercase">
                             <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
@@ -238,7 +256,197 @@
         <!-- ========================================================= -->
         <!-- 2. QUESTION MANAGER SECTION (KUSTOMISASI PERTANYAAN)      -->
         <!-- ========================================================= -->
-<!-- ... existing code ... -->
+        <section id="section-manager" class="hidden space-y-6">
+            <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200/80">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-100">
+                    <div>
+                        <button type="button" onclick="showSection('intro')" class="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-600 hover:text-brand-700 mb-2 cursor-pointer">
+                            <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+                            <span>Kembali ke Halaman Awal</span>
+                        </button>
+                        <h2 class="font-display text-2xl font-extrabold text-slate-900">Kelola Bank Pertanyaan MBTI</h2>
+                        <p class="text-xs sm:text-sm text-slate-500 mt-1">Tambah, edit, hapus, atau impor daftar pertanyaan tes Anda sendiri (mendukung Excel, CSV, TXT, JSON).</p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button type="button" onclick="confirmResetDefaultQuestions()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition-colors cursor-pointer">
+                            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                            <span>Reset Bawaan (70)</span>
+                        </button>
+                        <button type="button" onclick="showSection('intro')" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold shadow-sm transition-colors cursor-pointer">
+                            <i data-lucide="check" class="w-3.5 h-3.5"></i>
+                            <span>Selesai & Gunakan</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Tab Switcher: Daftar & Tambah Manual vs Impor Massal -->
+                <div class="flex items-center gap-2 mt-6 mb-5 border-b border-slate-200 pb-3">
+                    <button type="button" id="tab-btn-manual" onclick="switchManagerTab('manual')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-brand-600 text-white cursor-pointer">
+                        Daftar & Tambah Soal (<span id="manager-q-count">70</span>)
+                    </button>
+                    <button type="button" id="tab-btn-import" onclick="switchManagerTab('import')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 cursor-pointer">
+                        Impor Massal (Excel / CSV / Teks)
+                    </button>
+                </div>
+
+                <!-- Tab 1: Form Tambah/Edit + Daftar Soal -->
+                <div id="manager-tab-manual" class="space-y-6">
+                    <form id="question-form" onsubmit="handleSaveQuestion(event)" class="bg-slate-50 p-4 sm:p-5 rounded-2xl border border-slate-200/80 space-y-4">
+                        <div class="flex items-center justify-between">
+                            <h3 id="q-form-title" class="text-sm font-bold text-slate-800">Tambah Pertanyaan Baru</h3>
+                            <button type="button" id="btn-cancel-edit" onclick="cancelEditQuestion()" class="hidden text-xs font-semibold text-slate-500 hover:text-slate-700 cursor-pointer">Batal Edit</button>
+                        </div>
+                        <input type="hidden" id="edit-q-id" value="">
+                        <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
+                            <div class="md:col-span-8">
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Teks Pernyataan / Pertanyaan</label>
+                                <input type="text" id="input-q-text" required placeholder="Contoh: Saya merasa berenergi setelah berdiskusi dengan banyak orang."
+                                    class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-500">
+                            </div>
+                            <div class="md:col-span-4">
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Kutub Skor Jika "Setuju"</label>
+                                <select id="input-q-pole" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-500">
+                                    <option value="E">E — Extraversion (E/I)</option>
+                                    <option value="I">I — Introversion (E/I)</option>
+                                    <option value="S">S — Sensing (S/N)</option>
+                                    <option value="N">N — Intuition (S/N)</option>
+                                    <option value="T">T — Thinking (T/F)</option>
+                                    <option value="F">F — Feeling (T/F)</option>
+                                    <option value="J">J — Judging (J/P)</option>
+                                    <option value="P">P — Perceiving (J/P)</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="flex justify-end">
+                            <button type="submit" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs sm:text-sm font-semibold cursor-pointer">
+                                <i data-lucide="plus" class="w-4 h-4"></i>
+                                <span id="btn-save-q-label">Simpan Pertanyaan</span>
+                            </button>
+                        </div>
+                    </form>
+
+                    <!-- Filter Dimensi -->
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div class="text-xs font-semibold text-slate-500">Filter Dimensi:</div>
+                        <div class="flex flex-wrap gap-1.5">
+                            <button type="button" onclick="setQuestionFilter('ALL')" data-filter="ALL" class="q-filter-btn px-3 py-1 rounded-lg text-xs font-semibold bg-brand-600 text-white cursor-pointer">Semua</button>
+                            <button type="button" onclick="setQuestionFilter('EI')" data-filter="EI" class="q-filter-btn px-3 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 cursor-pointer">E / I</button>
+                            <button type="button" onclick="setQuestionFilter('SN')" data-filter="SN" class="q-filter-btn px-3 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 cursor-pointer">S / N</button>
+                            <button type="button" onclick="setQuestionFilter('TF')" data-filter="TF" class="q-filter-btn px-3 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 cursor-pointer">T / F</button>
+                            <button type="button" onclick="setQuestionFilter('JP')" data-filter="JP" class="q-filter-btn px-3 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 cursor-pointer">J / P</button>
+                        </div>
+                    </div>
+
+                    <!-- List Pertanyaan -->
+                    <div id="manager-question-list" class="space-y-2 max-h-[420px] overflow-y-auto pr-1"></div>
+                </div>
+
+                <!-- Tab 2: Impor Massal -->
+                <div id="manager-tab-import" class="hidden space-y-5">
+                    <div class="bg-indigo-50/70 border border-indigo-100 rounded-2xl p-4 text-xs sm:text-sm text-slate-700 space-y-2">
+                        <div class="font-bold text-brand-900">Format Impor yang Didukung:</div>
+                        <ul class="list-disc list-inside space-y-1 text-slate-600">
+                            <li><strong>File Excel (.xlsx / .xls) atau CSV:</strong> Kolom pertama berisi teks pertanyaan, kolom kedua berisi kode kutub (<code>E, I, S, N, T, F, J, P</code>).</li>
+                            <li><strong>Teks Tempel Langsung:</strong> Satu pertanyaan per baris dengan pemisah tanda pipa <code>|</code> atau titik koma <code>;</code>. Contoh:<br>
+                                <code class="bg-white px-2 py-0.5 rounded border border-slate-200 text-xs inline-block mt-1">Saya lebih suka bekerja dalam tim besar | E</code>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1.5">Unggah File (.xlsx, .xls, .csv, .txt, .json)</label>
+                        <input type="file" id="import-file-input" accept=".xlsx,.xls,.csv,.txt,.json" onchange="handleImportFileUpload(event)"
+                            class="block w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-brand-50 file:text-brand-700 hover:file:bg-brand-100 cursor-pointer border border-slate-200 rounded-xl p-1.5 bg-slate-50">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1.5">Atau Tempel Daftar Soal di Sini:</label>
+                        <textarea id="bulk-import-textarea" rows="6" placeholder="Saya mudah bergaul dengan orang baru | E&#10;Saya membutuhkan waktu menyendiri untuk memulihkan energi | I"
+                            class="w-full p-3.5 rounded-2xl bg-slate-50 border border-slate-300 text-xs sm:text-sm font-mono text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500"></textarea>
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-end gap-2.5">
+                        <button type="button" onclick="processBulkImport('append')" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs sm:text-sm font-semibold cursor-pointer">
+                            Tambahkan ke Soal yang Ada
+                        </button>
+                        <button type="button" onclick="processBulkImport('replace')" class="px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs sm:text-sm font-semibold cursor-pointer">
+                            Ganti Seluruh Bank Soal
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- 3. QUIZ / KUESIONER SECTION                               -->
+        <!-- ========================================================= -->
+        <section id="section-quiz" class="hidden space-y-6">
+            <!-- Top Progress & Participant Info -->
+            <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200/80 space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-2.5">
+                        <span class="px-3 py-1 rounded-xl bg-brand-50 text-brand-700 font-bold text-xs sm:text-sm" id="quiz-progress-label">Soal 1 dari 70</span>
+                        <span class="text-xs text-slate-500 hidden sm:inline" id="quiz-participant-badge">Peserta: -</span>
+                    </div>
+                    <div class="flex items-center gap-3 text-xs font-semibold">
+                        <span class="text-emerald-600" id="quiz-answered-count">0 / 70 Terjawab</span>
+                        <span class="text-slate-400" id="quiz-progress-pct">0%</span>
+                    </div>
+                </div>
+
+                <!-- Progress Bar -->
+                <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                    <div id="quiz-progress-bar" class="h-full bg-gradient-to-r from-brand-600 to-indigo-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+                </div>
+            </div>
+
+            <!-- Question Card -->
+            <div class="bg-white rounded-3xl p-6 sm:p-10 shadow-sm border border-slate-200/80 space-y-8">
+                <div class="space-y-3 text-center max-w-2xl mx-auto">
+                    <span id="question-dim-badge" class="inline-block px-3 py-1 rounded-full bg-slate-100 text-slate-600 text-[11px] font-bold uppercase tracking-wider">
+                        Dimensi: Energi (E/I)
+                    </span>
+                    <h2 id="question-text" class="font-display text-xl sm:text-2xl font-bold text-slate-900 leading-snug">
+                        Memuat pertanyaan...
+                    </h2>
+                </div>
+
+                <!-- 5 Likert Scale Options -->
+                <div id="likert-options-container" class="max-w-xl mx-auto space-y-2.5">
+                    <!-- Diisi oleh JS -->
+                </div>
+
+                <!-- Navigation Buttons -->
+                <div class="max-w-xl mx-auto pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
+                    <button type="button" id="btn-prev-q" onclick="prevQuestion()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 disabled:opacity-40 disabled:pointer-events-none text-slate-700 text-sm font-semibold transition-colors cursor-pointer">
+                        <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                        <span>Sebelumnya</span>
+                    </button>
+
+                    <button type="button" id="btn-next-q" onclick="nextQuestion()" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold shadow-sm transition-colors cursor-pointer">
+                        <span>Selanjutnya</span>
+                        <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                    </button>
+
+                    <button type="button" id="btn-finish-quiz" onclick="calculateAndShowResults()" class="hidden inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold shadow-md shadow-emerald-600/20 transition-colors cursor-pointer">
+                        <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                        <span>Lihat Hasil Analisis</span>
+                    </button>
+                </div>
+
+                <!-- Quick Question Navigator Grid -->
+                <div class="pt-6 border-t border-slate-100 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-semibold text-slate-500">Navigasi Nomor Soal:</span>
+                        <div class="flex items-center gap-3 text-[11px] text-slate-500">
+                            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-xs bg-emerald-500 inline-block"></span> Terjawab</span>
+                            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-xs bg-brand-600 inline-block"></span> Aktif</span>
+                            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-xs bg-slate-200 inline-block"></span> Belum</span>
+                        </div>
+                    </div>
+                    <div id="question-nav-grid" class="grid grid-cols-10 sm:grid-cols-14 gap-1.5">
+                        <!-- Nomor soal diisi JS -->
+                    </div>
                     <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
                         <div class="text-xs text-slate-500 flex items-center gap-1.5">
                             <i data-lucide="keyboard" class="w-3.5 h-3.5 text-slate-400"></i>
@@ -480,9 +688,7 @@
                 </button>
             </div>
 
-            <div id="history-list-container" class="py-4 overflow-y-auto space-y-2.5 flex-grow">
-                <!-- Diisi melalui JavaScript -->
-            </div>
+            <div id="history-list-container" class="py-4 overflow-y-auto space-y-2.5 flex-grow"></div>
 
             <div class="pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
                 <button type="button" onclick="confirmClearHistory()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold text-rose-600 hover:bg-rose-50 transition-colors cursor-pointer">
@@ -504,14 +710,261 @@
 
     <!-- JavaScript Logic -->
     <script>
-// ... existing code ...
-        const STORAGE_KEY_QUESTIONS = 'personaid_custom_questions_v2';
-        const STORAGE_KEY_SESSION = 'personaid_active_session_v1';
-        const STORAGE_KEY_HISTORY = 'personaid_test_history_v1';
+        // =========================================================================
+        // 1. BANK PERTANYAAN STANDAR (70 SOAL REVISI TERBARU)
+        // =========================================================================
+        const defaultQuestions = [
+            // --- DIMENSI E / I (18 Soal) ---
+            { id: 1, pole: 'E', text: 'Saya merasa lebih bersemangat dan berenergi setelah berinteraksi dengan banyak orang.' },
+            { id: 2, pole: 'I', text: 'Saya membutuhkan waktu menyendiri untuk memulihkan energi setelah menghadiri acara sosial.' },
+            { id: 3, pole: 'E', text: 'Saya cenderung langsung menyampaikan ide yang terlintas di pikiran saat berdiskusi dalam kelompok.' },
+            { id: 4, pole: 'I', text: 'Saya lebih suka memikirkan sesuatu secara matang di dalam hati sebelum mengungkapkannya kepada orang lain.' },
+            { id: 5, pole: 'E', text: 'Saya mudah memulai percakapan dengan orang baru dalam pertemuan atau lingkungan kerja.' },
+            { id: 6, pole: 'I', text: 'Saya lebih nyaman bercakap-cakap secara mendalam dengan satu atau dua orang dekat dibandingkan berada di keramaian.' },
+            { id: 7, pole: 'E', text: 'Bekerja dalam tim yang aktif berdiskusi membuat saya lebih produktif daripada bekerja sendirian.' },
+            { id: 8, pole: 'I', text: 'Saya dapat berkonsentrasi paling baik ketika bekerja di ruangan yang tenang tanpa banyak interupsi.' },
+            { id: 9, pole: 'E', text: 'Orang lain sering menganggap saya sebagai pribadi yang terbuka, ekspresif, dan mudah didekati.' },
+            { id: 10, pole: 'I', text: 'Saya cenderung menjaga privasi dan hanya membagikan hal-hal pribadi kepada lingkaran kepercayaan tertentu.' },
+            { id: 11, pole: 'E', text: 'Saya lebih mudah memahami suatu masalah ketika mendiskusikannya secara lisan dengan rekan.' },
+            { id: 12, pole: 'I', text: 'Saya lebih suka membaca informasi atau merenungkannya sendiri sebelum memberikan tanggapan.' },
+            { id: 13, pole: 'E', text: 'Saya senang terlibat dalam berbagai kegiatan sosial dan memperluas jaringan relasi.' },
+            { id: 14, pole: 'I', text: 'Terlalu banyak pertemuan atau panggilan telepon dalam sehari membuat saya cepat merasa lelah.' },
+            { id: 15, pole: 'E', text: 'Saya tidak ragu mengambil inisiatif untuk memperkenalkan diri dan mencairkan suasana rapat.' },
+            { id: 16, pole: 'I', text: 'Dalam rapat besar, saya lebih sering menyimak terlebih dahulu dan baru berbicara saat diminta atau benar-benar perlu.' },
+            { id: 17, pole: 'E', text: 'Saya menyukai lingkungan kerja yang dinamis dengan banyak komunikasi langsung antarrekan.' },
+            { id: 18, pole: 'I', text: 'Saya lebih menyukai komunikasi tertulis (seperti pesan atau email) karena memberi waktu untuk menyusun kata.' },
+
+            // --- DIMENSI S / N (18 Soal) ---
+            { id: 19, pole: 'S', text: 'Saya lebih mempercayai fakta konkret dan pengalaman nyata daripada teori yang belum teruji.' },
+            { id: 20, pole: 'N', text: 'Saya sering memikirkan kemungkinan-kemungkinan baru dan gambaran besar di masa depan.' },
+            { id: 21, pole: 'S', text: 'Saya memperhatikan detail-detail kecil dan urutan langkah saat mengerjakan suatu tugas.' },
+            { id: 22, pole: 'N', text: 'Saya lebih tertarik pada konsep utama dan makna di balik suatu peristiwa daripada rincian teknisnya.' },
+            { id: 23, pole: 'S', text: 'Saya lebih suka menggunakan metode kerja yang sudah terbukti efektif dibandingkan bereksperimen tanpa kepastian.' },
+            { id: 24, pole: 'N', text: 'Saya senang mencari cara-cara inovatif dan tidak konvensional untuk memecahkan suatu masalah.' },
+            { id: 25, pole: 'S', text: 'Saya fokus pada kondisi nyata saat ini dan hal-hal praktis yang dapat segera diterapkan.' },
+            { id: 26, pole: 'N', text: 'Imajinasi saya sering melompat dari satu ide ke ide lain sehingga memunculkan berbagai gagasan baru.' },
+            { id: 27, pole: 'S', text: 'Saya menyukai instruksi kerja yang jelas, spesifik, dan langkah demi langkah.' },
+            { id: 28, pole: 'N', text: 'Saya lebih menyukai arahan yang memberi ruang kebebasan untuk berkreasi dan berimprovisasi.' },
+            { id: 29, pole: 'S', text: 'Saya mengandalkan pengamatan langsung melalui panca indera untuk menilai suatu situasi.' },
+            { id: 30, pole: 'N', text: 'Saya sering mengandalkan intuisi atau firasat untuk membaca pola dan arah perkembangan situasi.' },
+            { id: 31, pole: 'S', text: 'Saat menjelaskan sesuatu, saya cenderung menyampaikannya secara runtut, lugas, dan apa adanya.' },
+            { id: 32, pole: 'N', text: 'Saat menjelaskan sesuatu, saya sering menggunakan analogi, perumpamaan, atau visi jangka panjang.' },
+            { id: 33, pole: 'S', text: 'Saya lebih tertarik pada keterampilan praktis yang langsung bermanfaat dalam pekerjaan sehari-hari.' },
+            { id: 34, pole: 'N', text: 'Saya tertarik mendalami konsep abstrak, filosofi, atau tren perubahan di masa mendatang.' },
+            { id: 35, pole: 'S', text: 'Saya mudah menyadari perubahan fisik atau ketidaksesuaian detail di lingkungan sekitar saya.' },
+            { id: 36, pole: 'N', text: 'Saya terkadang melewatkan detail kecil karena pikiran saya tertuju pada ide atau rencana besar.' },
+
+            // --- DIMENSI T / F (17 Soal) ---
+            { id: 37, pole: 'T', text: 'Dalam mengambil keputusan penting, saya mengutamakan analisis logis dan objektivitas di atas perasaan.' },
+            { id: 38, pole: 'F', text: 'Dalam mengambil keputusan, saya sangat mempertimbangkan dampaknya terhadap perasaan dan keharmonisan orang lain.' },
+            { id: 39, pole: 'T', text: 'Saya lebih menghargai kebenaran dan keadilan yang konsisten meskipun terkadang terasa keras.' },
+            { id: 40, pole: 'F', text: 'Saya berusaha menjaga empati dan kebaikan hati agar tidak melukai perasaan rekan kerja.' },
+            { id: 41, pole: 'T', text: 'Saat rekan mengalami masalah, naluri pertama saya adalah menganalisis penyebab dan menawarkan solusi.' },
+            { id: 42, pole: 'F', text: 'Saat rekan mengalami masalah, naluri pertama saya adalah mendengarkan dan memberikan dukungan emosional.' },
+            { id: 43, pole: 'T', text: 'Saya dapat tetap tenang dan rasional meskipun berada di tengah situasi konflik yang emosional.' },
+            { id: 44, pole: 'F', text: 'Suasana kerja yang penuh ketegangan atau konflik antarpribadi sangat memengaruhi kenyamanan kerja saya.' },
+            { id: 45, pole: 'T', text: 'Saya menilai kinerja seseorang terutama berdasarkan standar hasil dan kompetensi yang objektif.' },
+            { id: 46, pole: 'F', text: 'Saya juga menghargai niat baik, usaha personal, dan latar belakang situasi seseorang saat menilai kinerjanya.' },
+            { id: 47, pole: 'T', text: 'Saya tidak keberatan berdebat secara kritis demi menguji kekuatan suatu argumen atau kebijakan.' },
+            { id: 48, pole: 'F', text: 'Saya lebih memilih mencari titik temu agar semua pihak merasa dihargai daripada memenangkan perdebatan.' },
+            { id: 49, pole: 'T', text: 'Saya lebih bangga jika diakui atas kecerdasan, ketegasan, dan kemampuan analitis saya.' },
+            { id: 50, pole: 'F', text: 'Saya lebih bangga jika diakui atas kepedulian, ketulusan, dan kontribusi saya membantu orang lain.' },
+            { id: 51, pole: 'T', text: 'Kritik yang langsung pada inti kesalahan menurut saya lebih efektif untuk perbaikan kinerja.' },
+            { id: 52, pole: 'F', text: 'Saya selalu berusaha menyampaikan masukan atau kritik dengan bahasa yang halus dan membesarkan hati.' },
+            { id: 53, pole: 'T', text: 'Prinsip dan aturan seharusnya berlaku sama untuk semua orang tanpa pengecualian emosional.' },
+
+            // --- DIMENSI J / P (17 Soal) ---
+            { id: 54, pole: 'J', text: 'Saya merasa lebih tenang apabila jadwal, target, dan rencana kerja sudah tersusun rapi sejak awal.' },
+            { id: 55, pole: 'P', text: 'Saya lebih suka membiarkan pilihan tetap terbuka dan menyesuaikan rencana seiring berjalannya waktu.' },
+            { id: 56, pole: 'J', text: 'Saya terbiasa menyelesaikan tugas jauh sebelum tenggat waktu (deadline) tiba.' },
+            { id: 57, pole: 'P', text: 'Saya sering bekerja paling bersemangat dan kreatif saat mendekati batas waktu (deadline).' },
+            { id: 58, pole: 'J', text: 'Saya senang membuat daftar tugas (to-do list) dan merasa puas saat mencentang setiap item yang selesai.' },
+            { id: 59, pole: 'P', text: 'Jadwal yang terlalu kaku dan rinci terkadang membuat saya merasa terkekang.' },
+            { id: 60, pole: 'J', text: 'Saya lebih suka segera mengambil keputusan agar suatu urusan tuntas dan tidak menggantung.' },
+            { id: 61, pole: 'P', text: 'Saya lebih suka menunda keputusan sementara waktu untuk mengumpulkan informasi atau peluang baru.' },
+            { id: 62, pole: 'J', text: 'Saya menjaga meja kerja dan file dokumen tetap teratur agar mudah ditemukan kapan saja.' },
+            { id: 63, pole: 'P', text: 'Saya tidak terlalu mempermasalahkan sedikit ketidakteraturan selama saya tahu di mana barang berada.' },
+            { id: 64, pole: 'J', text: 'Perubahan rencana secara mendadak tanpa pemberitahuan sebelumnya cenderung mengganggu fokus saya.' },
+            { id: 65, pole: 'P', text: 'Saya mudah beradaptasi dan menikmati kejutan atau perubahan mendadak di tengah aktivitas.' },
+            { id: 66, pole: 'J', text: 'Saya cenderung menyelesaikan satu pekerjaan hingga tuntas sebelum berpindah ke pekerjaan berikutnya.' },
+            { id: 67, pole: 'P', text: 'Saya sering mengerjakan beberapa hal sekaligus dan berpindah-pindah sesuai minat atau situasi.' },
+            { id: 68, pole: 'J', text: 'Dalam merencanakan perjalanan atau acara, saya menyiapkan susunan jadwal dan kebutuhan secara rinci.' },
+            { id: 69, pole: 'P', text: 'Dalam perjalanan atau kegiatan santai, saya lebih menikmati spontanitas tanpa rencana yang terlalu ketat.' },
+            { id: 70, pole: 'J', text: 'Kepastian dan struktur kerja yang jelas membantu saya bekerja secara konsisten dan terarah.' }
+        ];
+
+        // =========================================================================
+        // 2. SKALA JAWABAN LIKERT 5 TINGKAT
+        // =========================================================================
+        const likertScale = [
+            { value: 5, label: 'Sangat Setuju', sub: 'Sangat menggambarkan diri saya', keyHint: '1' },
+            { value: 4, label: 'Setuju', sub: 'Cukup sering saya lakukan', keyHint: '2' },
+            { value: 3, label: 'Netral / Ragu-ragu', sub: 'Tergantung situasi', keyHint: '3' },
+            { value: 2, label: 'Tidak Setuju', sub: 'Jarang menggambarkan diri saya', keyHint: '4' },
+            { value: 1, label: 'Sangat Tidak Setuju', sub: 'Sama sekali tidak sesuai dengan saya', keyHint: '5' }
+        ];
+
+        // =========================================================================
+        // 3. PROFIL LENGKAP 16 TIPE KEPRIBADIAN MBTI
+        // =========================================================================
+        const mbtiProfiles = {
+            INTJ: {
+                title: 'Sang Arsitek',
+                tagline: 'Pemikir imajinatif dan strategis dengan rencana matang untuk segala hal.',
+                summary: 'Individu INTJ adalah perencana strategis yang mandiri, analitis, dan berorientasi masa depan. Anda senang memahami sistem yang kompleks dan merancang solusi jangka panjang yang efisien.',
+                strengths: ['Berpikir strategis dan visioner', 'Mandiri, tegas, dan percaya diri', 'Analitis serta objektif dalam memecahkan masalah', 'Standar kualitas dan kompetensi yang tinggi'],
+                growth: ['Melatih kesabaran terhadap rekan yang berpikir lebih lambat atau emosional', 'Lebih terbuka mengungkapkan apresiasi secara verbal', 'Menghindari perfeksionisme yang menunda eksekusi'],
+                workstyle: 'Menyukai otonomi tinggi, tujuan yang jelas, dan lingkungan kerja yang menghargai kompetensi serta efisiensi daripada basa-basi birokratis.',
+                careers: ['Strategic Planner', 'System Architect', 'Data Scientist', 'Management Consultant', 'Product Manager', 'Research Analyst']
+            },
+            INTP: {
+                title: 'Sang Pemikir Logis',
+                tagline: 'Penemu inovatif dengan rasa ingin tahu tak terpuaskan terhadap pengetahuan.',
+                summary: 'Individu INTP adalah pemikir konseptual yang gemar menganalisis pola, teori, dan akar permasalahan. Anda selalu mencari kebenaran logis dan cara kerja di balik segala sesuatu.',
+                strengths: ['Analisis logis dan konseptual yang tajam', 'Kreatif dalam menemukan solusi orisinal', 'Objektif, berpikiran terbuka, dan tidak mudah terpengaruh emosi', 'Cepat menguasai konsep kompleks'],
+                growth: ['Meningkatkan konsistensi dalam menuntaskan proyek hingga tahap akhir', 'Memperhatikan detail administratif dan tenggat waktu', 'Melatih komunikasi yang lebih praktis bagi orang non-teknis'],
+                workstyle: 'Bekerja optimal dalam lingkungan fleksibel yang memberi kebebasan intelektual untuk mengeksplorasi ide tanpa aturan mikro yang kaku.',
+                careers: ['Software Engineer', 'Data Analyst', 'System Designer', 'Akademisi / Peneliti', 'Business Intelligence', 'Economist']
+            },
+            ENTJ: {
+                title: 'Sang Komandan',
+                tagline: 'Pemimpin pemberani, imajinatif, dan berkemauan kuat yang selalu menemukan jalan.',
+                summary: 'Individu ENTJ adalah pemimpin alami yang berorientasi pada pencapaian target, efisiensi organisasi, dan pengambilan keputusan tegas. Anda mampu menggerakkan tim menuju visi besar.',
+                strengths: ['Kepemimpinan tegas dan karismatik', 'Perencanaan strategis jangka panjang', 'Sangat efisien dan berorientasi hasil', 'Percaya diri dalam menghadapi tantangan besar'],
+                growth: ['Mendengarkan masukan tim secara lebih empatik sebelum memutuskan', 'Mengelola ketidaksabaran terhadap ketidakefisienan', 'Menyeimbangkan ambisi kerja dengan waktu istirahat'],
+                workstyle: 'Menyukai peran kepemimpinan, struktur yang jelas, tantangan ambisius, dan rekan kerja yang kompeten serta responsif.',
+                careers: ['Executive / Director', 'Operations Manager', 'Project Director', 'Entrepreneur', 'Management Consultant', 'Corporate Strategist']
+            },
+            ENTP: {
+                title: 'Sang Pendebat Inovatif',
+                tagline: 'Pemikir cerdas dan penuh rasa ingin tahu yang tidak bisa menolak tantangan intelektual.',
+                summary: 'Individu ENTP adalah inovator yang energik, cepat beradaptasi, dan senang menantang cara-cara lama demi menciptakan terobosan baru.',
+                strengths: ['Kreativitas tinggi dan cepat menghasilkan ide baru', 'Komunikatif, persuasif, dan lincah berargumen', 'Adaptif terhadap perubahan cepat', 'Mampu melihat peluang di tengah masalah'],
+                growth: ['Fokus menuntaskan satu inisiatif sebelum berpindah ke ide baru', 'Menjaga konsistensi pada tugas rutin dan detail operasional', 'Peka terhadap perasaan lawan bicara saat berdebat'],
+                workstyle: 'Berkembang pesat di lingkungan dinamis yang mendorong inovasi, brainstorming, dan pemecahan masalah kreatif.',
+                careers: ['Business Development', 'Product Innovator', 'Marketing Strategist', 'Entrepreneur', 'Creative Director', 'Consultant']
+            },
+            INFJ: {
+                title: 'Sang Advokat',
+                tagline: 'Idealis yang tenang dan visioner, namun sangat berprinsip dan menginspirasi.',
+                summary: 'Individu INFJ memadukan empati mendalam dengan visi jangka panjang. Anda terdorong oleh nilai-nilai bermakna dan ingin membantu orang lain berkembang secara autentik.',
+                strengths: ['Empati tinggi dan peka terhadap kebutuhan orang lain', 'Visioner dengan integritas kuat', 'Komunikasi tertulis yang mendalam dan menyentuh', 'Mampu melihat potensi terbaik dalam diri orang lain'],
+                growth: ['Menetapkan batasan energi agar tidak mudah burnout', 'Berani menyampaikan kritik tegas saat diperlukan', 'Menerima bahwa tidak semua hal harus sempurna'],
+                workstyle: 'Menyukai lingkungan kerja yang harmonis, bermakna, terstruktur secara tenang, dan memberi ruang kontribusi positif bagi sesama.',
+                careers: ['HR Development / People Partner', 'Psikolog / Konselor', 'Organizational Development', 'Writer / Content Strategist', 'UX Researcher', 'Educator']
+            },
+            INFP: {
+                title: 'Sang Mediator',
+                tagline: 'Pribadi idealis, setia pada nilai, dan selalu mencari kebaikan dalam setiap situasi.',
+                summary: 'Individu INFP adalah pribadi reflektif yang menjunjung tinggi autentisitas, empati, dan kreativitas. Anda bekerja paling baik ketika selaras dengan nilai pribadi Anda.',
+                strengths: ['Empati tulus dan pendengar yang baik', 'Kreatif dan imajinatif', 'Fleksibel dan berpikiran terbuka', 'Dedikasi tinggi pada pekerjaan yang bermakna'],
+                growth: ['Meningkatkan ketegasan dalam menghadapi konflik', 'Membuat jadwal kerja terstruktur agar tugas tidak menumpuk', 'Tidak mengambil kritik profesional secara terlalu personal'],
+                workstyle: 'Membutuhkan lingkungan kerja yang suportif, tidak terlalu konfrontatif, serta menghargai kreativitas dan nilai kemanusiaan.',
+                careers: ['UI/UX Designer', 'Copywriter / Editor', 'HR & Employee Relations', 'Trainer / Fasilitator', 'Social Program Specialist', 'Graphic Designer']
+            },
+            ENFJ: {
+                title: 'Sang Protagonis',
+                tagline: 'Pemimpin karismatik dan inspiratif yang mampu memotivasi orang-orang di sekitarnya.',
+                summary: 'Individu ENFJ adalah komunikator ulung yang peduli pada pengembangan tim. Anda secara alami menyatukan orang dan menjaga semangat kolaborasi.',
+                strengths: ['Komunikasi interpersonal dan persuasi sangat kuat', 'Mampu memotivasi dan memberdayakan tim', 'Terorganisir dalam mengelola kegiatan bersama', 'Peka terhadap dinamika kelompok'],
+                growth: ['Tidak mengabaikan kebutuhan pribadi demi menyenangkan semua orang', 'Tetap objektif saat mengevaluasi kinerja rekan dekat', 'Mengelola beban komitmen agar tidak kewalahan'],
+                workstyle: 'Berkembang optimal dalam peran kolaboratif, kepemimpinan tim, pembinaan SDM, dan komunikasi publik.',
+                careers: ['HR Manager / Talent Development', 'Corporate Trainer', 'Public Relations', 'Team Leader / Supervisor', 'Client Success Manager', 'Community Manager']
+            },
+            ENFP: {
+                title: 'Sang Juru Kampanye',
+                tagline: 'Semangat bebas yang antusias, kreatif, dan selalu menemukan alasan untuk tersenyum.',
+                summary: 'Individu ENFP adalah pribadi hangat, penuh ide, dan energik dalam membangun koneksi. Anda membawa optimisme dan kreativitas ke dalam tim.',
+                strengths: ['Antusiasme tinggi dan mudah membangun relasi', 'Kreatif dalam menciptakan konsep kampanye atau solusi', 'Adaptif dan terbuka terhadap perspektif baru', 'Mampu mencairkan suasana tim'],
+                growth: ['Meningkatkan disiplin terhadap jadwal dan detail administratif', 'Menyelesaikan proyek yang sudah dimulai sebelum mengejar ide baru', 'Mengelola prioritas harian secara realistis'],
+                workstyle: 'Menyukai lingkungan kerja kolaboratif, variatif, kreatif, dan bebas dari rutinitas administratif yang terlalu repetitif.',
+                careers: ['Marketing & Branding', 'Event & Campaign Specialist', 'Recruiter / Talent Acquisition', 'Account Executive', 'Content Creator', 'Facilitator']
+            },
+            ISTJ: {
+                title: 'Sang Logistik',
+                tagline: 'Pribadi praktis dan berpegang pada fakta yang keandalannya tidak diragukan.',
+                summary: 'Individu ISTJ adalah pekerja yang teliti, bertanggung jawab, dan sistematis. Anda menjaga stabilitas operasional melalui kepatuhan pada prosedur dan akurasi tinggi.',
+                strengths: ['Sangat teliti, akurat, dan dapat diandalkan', 'Disiplin terhadap aturan, SOP, dan tenggat waktu', 'Tenang dan praktis dalam menangani masalah', 'Komitmen dan etos kerja yang kuat'],
+                growth: ['Lebih terbuka terhadap metode baru di luar kebiasaan lama', 'Melatih fleksibilitas saat terjadi perubahan mendadak', 'Menunjukkan apresiasi emosional kepada rekan kerja'],
+                workstyle: 'Menyukai struktur kerja yang jelas, ekspektasi terukur, prosedur standar (SOP), dan lingkungan yang tertib.',
+                careers: ['Auditor / Accounting', 'Quality Assurance', 'Operations & Logistics', 'Compliance Officer', 'Database Administrator', 'Project Controller']
+            },
+            ISFJ: {
+                title: 'Sang Pelindung',
+                tagline: 'Pelindung yang sangat berdedikasi dan hangat, selalu siap membantu orang di sekitarnya.',
+                summary: 'Individu ISFJ memadukan ketelitian praktis dengan kepedulian tulus. Anda memastikan kebutuhan tim terpenuhi dengan rapi dan penuh tanggung jawab.',
+                strengths: ['Teliti, sabar, dan sangat bertanggung jawab', 'Peduli dan suportif terhadap rekan kerja', 'Ingatan kuat terhadap detail penting', 'Setia dan konsisten dalam bekerja'],
+                growth: ['Berani berkata "tidak" saat beban kerja sudah berlebih', 'Lebih percaya diri menyuarakan ide atau pencapaian sendiri', 'Beradaptasi lebih tenang terhadap perubahan sistem kerja'],
+                workstyle: 'Bekerja optimal dalam lingkungan stabil, harmonis, memiliki panduan kerja jelas, dan menghargai pelayanan serta ketelitian.',
+                careers: ['Customer Service Specialist', 'HR Administration', 'Healthcare / Nursing', 'Office Manager', 'Quality Control', 'Academic Coordinator']
+            },
+            ESTJ: {
+                title: 'Sang Eksekutif',
+                tagline: 'Administrator ulung yang tak tertandingi dalam mengelola sistem maupun orang.',
+                summary: 'Individu ESTJ adalah penggerak operasional yang tegas, terorganisir, dan berorientasi pada keteraturan serta pencapaian target nyata.',
+                strengths: ['Sangat terorganisir dan tegas dalam eksekusi', 'Mampu menegakkan standar dan prosedur secara konsisten', 'Komunikasi lugas, jelas, dan langsung pada inti', 'Dapat diandalkan dalam situasi krisis operasional'],
+                growth: ['Melatih kepekaan terhadap perasaan dan gaya kerja yang berbeda', 'Memberi ruang fleksibilitas dan kreativitas bagi anggota tim', 'Mendengarkan perspektif baru sebelum menolak ide'],
+                workstyle: 'Menyukai struktur hierarki yang jelas, target terukur, tanggung jawab nyata, dan eksekusi cepat.',
+                careers: ['Operations Supervisor / Manager', 'Supply Chain Manager', 'Project Manager', 'Finance & Budgeting', 'Branch Manager', 'General Affairs']
+            },
+            ESFJ: {
+                title: 'Sang Konsul',
+                tagline: 'Pribadi yang sangat peduli, sosial, dan selalu siap mengulurkan tangan membantu.',
+                summary: 'Individu ESFJ adalah pengikat harmoni sosial yang terorganisir. Anda senang memastikan tim bekerja sama dengan baik dan kebutuhan setiap orang diperhatikan.',
+                strengths: ['Ramah, kooperatif, dan mudah membangun kebersamaan', 'Terorganisir dalam mengatur acara atau koordinasi tim', 'Loyal dan bertanggung jawab terhadap komitmen', 'Peka terhadap kebutuhan praktis orang lain'],
+                growth: ['Tidak terlalu khawatir terhadap opini atau kritik orang lain', 'Tetap tegas mengambil keputusan tidak populer demi kebaikan tim', 'Terbuka pada perubahan metode kerja yang lebih modern'],
+                workstyle: 'Berkembang dalam lingkungan kerja yang kolaboratif, terstruktur, berorientasi pelayanan, dan penuh interaksi positif.',
+                careers: ['Customer Relations Manager', 'HR Generalist', 'Event Organizer', 'Hospitality Manager', 'Sales Account Manager', 'Office Coordinator']
+            },
+            ISTP: {
+                title: 'Sang Virtuoso',
+                tagline: 'Eksperimenter yang berani dan praktis, menguasai berbagai alat maupun teknis.',
+                summary: 'Individu ISTP adalah pemecah masalah teknis yang tenang dan efisien. Anda lebih suka langsung turun tangan memperbaiki masalah nyata daripada berteori panjang.',
+                strengths: ['Tenang dan cepat bertindak saat kondisi darurat', 'Analisis teknis dan pemahaman mekanisme sistem yang kuat', 'Praktis, efisien, dan tidak bertele-tele', 'Adaptif menghadapi situasi lapangan'],
+                growth: ['Meningkatkan komunikasi proaktif dengan tim mengenai progres kerja', 'Memperhatikan perencanaan jangka panjang dan dokumentasi', 'Melatih kesabaran dalam rapat yang bersifat konseptual'],
+                workstyle: 'Menyukai kebebasan teknis, tantangan pemecahan masalah nyata, dan minim birokrasi yang berbelit.',
+                careers: ['Technical Engineer', 'IT Support / Infrastructure', 'Field Operations Specialist', 'Forensic / Risk Analyst', 'Technician / Mechanic', 'System Administrator']
+            },
+            ISFP: {
+                title: 'Sang Petualang',
+                tagline: 'Seniman yang fleksibel dan menawan, selalu siap menjelajahi pengalaman baru.',
+                summary: 'Individu ISFP adalah pribadi hangat, estetis, dan menghargai kebebasan berekspresi. Anda bekerja dengan sepenuh hati pada hal-hal yang terasa nyata dan selaras dengan nilai Anda.',
+                strengths: ['Kepekaan estetika dan kreativitas praktis yang tinggi', 'Ramah, rendah hati, dan tidak menghakimi', 'Fleksibel dan mudah menyesuaikan diri', 'Fokus tinggi saat mengerjakan karya yang diminati'],
+                growth: ['Meningkatkan perencanaan jangka panjang dan manajemen waktu', 'Berani menyampaikan pendapat dalam forum yang kompetitif', 'Menghadapi kritik sebagai masukan teknis, bukan penolakan diri'],
+                workstyle: 'Membutuhkan lingkungan kerja yang fleksibel, ramah, menghargai ruang pribadi, serta memberi kesempatan berkarya secara nyata.',
+                careers: ['Graphic / Visual Designer', 'Photographer / Videographer', 'UI Designer', 'Craft / Product Stylist', 'Customer Experience', 'Healthcare Support']
+            },
+            ESTP: {
+                title: 'Sang Pengusaha',
+                tagline: 'Pribadi cerdas, energik, dan jeli membaca peluang yang menikmati aksi langsung.',
+                summary: 'Individu ESTP adalah eksekutor lapangan yang tangkas, persuasif, dan berani mengambil risiko terukur. Anda bersinar dalam situasi negosiasi dan aksi cepat.',
+                strengths: ['Sangat tanggap membaca peluang dan dinamika lapangan', 'Persuasif, energik, dan percaya diri', 'Cepat memecahkan masalah praktis di tempat', 'Berani mengambil keputusan cepat saat dibutuhkan'],
+                growth: ['Mempertimbangkan dampak jangka panjang sebelum bertindak cepat', 'Menjaga kedisiplinan pada pelaporan dan detail administratif', 'Melatih kesabaran pada proses yang berjalan bertahap'],
+                workstyle: 'Berkembang optimal dalam peran yang dinamis, berorientasi target lapangan, negosiasi, dan interaksi langsung.',
+                careers: ['Sales & Business Development', 'Marketing Activation', 'Negotiator / Broker', 'Operations Field Lead', 'Entrepreneur', 'Emergency / Crisis Response']
+            },
+            ESFP: {
+                title: 'Sang Penghibur',
+                tagline: 'Pribadi spontan, energik, dan antusias yang membuat suasana sekitar selalu hidup.',
+                summary: 'Individu ESFP adalah komunikator yang hangat, praktis, dan menyenangkan. Anda membawa energi positif, keceriaan, dan perhatian langsung kepada rekan maupun pelanggan.',
+                strengths: ['Sangat ramah, ekspresif, dan mudah membangun keakraban', 'Praktis dan tanggap membantu kebutuhan orang secara langsung', 'Optimis serta mampu mencairkan tekanan kerja tim', 'Adaptif dalam situasi sosial yang beragam'],
+                growth: ['Meningkatkan konsistensi pada perencanaan dan tugas administratif', 'Menjaga fokus saat mengerjakan tugas jangka panjang yang rutin', 'Menerima masukan kritis tanpa merasa berkecil hati'],
+                workstyle: 'Menyukai lingkungan kerja yang hidup, penuh interaksi manusia, berorientasi pelayanan langsung, dan tidak kaku.',
+                careers: ['Customer Experience / Frontliner', 'Public Relations / Brand Ambassador', 'Event Coordinator', 'Sales Representative', 'Hospitality & Tourism', 'Trainer / Host']
+            }
+        };
+
+        // =========================================================================
+        // 4. STATE APLIKASI & STORAGE KEYS
+        // =========================================================================
+        const STORAGE_KEY_QUESTIONS = 'mufidpersonaid_custom_questions_v1';
+        const STORAGE_KEY_SESSION = 'mufidpersonaid_active_session_v1';
+        const STORAGE_KEY_HISTORY = 'mufidpersonaid_test_history_v1';
+
         let questions = [];
-// ... existing code ...
         let currentQuestionIndex = 0;
         let answers = {}; // { questionId: score (1..5) }
+        let currentQuestionFilter = 'ALL';
         let userProfile = {
             name: '',
             job: '',
@@ -521,7 +974,7 @@
         let latestCalculation = null;
 
         // =========================================================================
-        // 4. INISIALISASI & LOCALSTORAGE PERTANYAAN, SESI & RIWAYAT
+        // 5. INISIALISASI & LOCALSTORAGE PERTANYAAN, SESI & RIWAYAT
         // =========================================================================
         function loadQuestionsFromStorage() {
             try {
@@ -548,6 +1001,23 @@
                 console.warn('Gagal menyimpan storage pertanyaan:', e);
             }
             updateQuestionCountBadges();
+        }
+
+        function updateQuestionCountBadges() {
+            const count = questions.length;
+            const navBadge = document.getElementById('nav-q-count');
+            const btnStartCount = document.getElementById('btn-start-q-count');
+            const managerCount = document.getElementById('manager-q-count');
+            const introStatus = document.getElementById('intro-q-status');
+
+            if (navBadge) navBadge.textContent = count;
+            if (btnStartCount) btnStartCount.textContent = count;
+            if (managerCount) managerCount.textContent = count;
+            if (introStatus) {
+                introStatus.textContent = count === 70
+                    ? '70 Pertanyaan Revisi Terbaru'
+                    : `${count} Pertanyaan Kustom Aktif`;
+            }
         }
 
         function saveActiveSession() {
@@ -643,7 +1113,6 @@
                     calc: calcResult
                 };
                 history.unshift(entry);
-                // Simpan maksimal 100 riwayat terbaru agar tetap ringan
                 localStorage.setItem(STORAGE_KEY_HISTORY, JSON.stringify(history.slice(0, 100)));
                 updateHistoryBadge();
             } catch (e) {
@@ -655,7 +1124,50 @@
             const badge = document.getElementById('nav-history-count');
             if (badge) badge.textContent = getHistoryList().length;
         }
-// ... existing code ...
+
+        // =========================================================================
+        // 6. NAVIGASI HALAMAN & FORM DATA PESERTA
+        // =========================================================================
+        function showSection(sectionName) {
+            const sections = ['intro', 'manager', 'quiz', 'results'];
+            sections.forEach(sec => {
+                const el = document.getElementById(`section-${sec}`);
+                if (el) {
+                    if (sec === sectionName) {
+                        el.classList.remove('hidden');
+                    } else {
+                        el.classList.add('hidden');
+                    }
+                }
+            });
+
+            const btnRestart = document.getElementById('btn-nav-restart');
+            if (btnRestart) {
+                if (sectionName === 'quiz' || sectionName === 'results') {
+                    btnRestart.classList.remove('hidden');
+                    btnRestart.classList.add('inline-flex');
+                } else {
+                    btnRestart.classList.add('hidden');
+                    btnRestart.classList.remove('inline-flex');
+                }
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            lucide.createIcons();
+        }
+
+        function appendJobDescPreset(text) {
+            const textarea = document.getElementById('input-jobdesc');
+            if (!textarea) return;
+            const current = textarea.value.trim();
+            if (!current) {
+                textarea.value = text;
+            } else if (!current.includes(text)) {
+                textarea.value = `${current} ${text}`;
+            }
+            textarea.focus();
+        }
+
         function handleStartTest(event) {
             event.preventDefault();
             const nameVal = document.getElementById('input-name').value.trim();
@@ -686,13 +1198,372 @@
             renderQuestion();
             showToast(`Selamat mengerjakan tes, ${userProfile.name}!`, 'info');
         }
-// ... existing code ...
+
+        // =========================================================================
+        // 7. KELOLA BANK PERTANYAAN (TAMBAH / EDIT / HAPUS / IMPOR)
+        // =========================================================================
+        function openQuestionManager() {
+            showSection('manager');
+            switchManagerTab('manual');
+            renderManagerQuestionList();
+        }
+
+        function switchManagerTab(tabName) {
+            const manualTab = document.getElementById('manager-tab-manual');
+            const importTab = document.getElementById('manager-tab-import');
+            const btnManual = document.getElementById('tab-btn-manual');
+            const btnImport = document.getElementById('tab-btn-import');
+
+            if (tabName === 'manual') {
+                manualTab.classList.remove('hidden');
+                importTab.classList.add('hidden');
+                btnManual.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-brand-600 text-white cursor-pointer';
+                btnImport.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 cursor-pointer';
+            } else {
+                manualTab.classList.add('hidden');
+                importTab.classList.remove('hidden');
+                btnImport.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-brand-600 text-white cursor-pointer';
+                btnManual.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 cursor-pointer';
+            }
+        }
+
+        function setQuestionFilter(filterVal) {
+            currentQuestionFilter = filterVal;
+            document.querySelectorAll('.q-filter-btn').forEach(btn => {
+                if (btn.getAttribute('data-filter') === filterVal) {
+                    btn.className = 'q-filter-btn px-3 py-1 rounded-lg text-xs font-semibold bg-brand-600 text-white cursor-pointer';
+                } else {
+                    btn.className = 'q-filter-btn px-3 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 cursor-pointer';
+                }
+            });
+            renderManagerQuestionList();
+        }
+
+        function renderManagerQuestionList() {
+            const container = document.getElementById('manager-question-list');
+            if (!container) return;
+
+            const filtered = questions.filter(q => {
+                if (currentQuestionFilter === 'ALL') return true;
+                if (currentQuestionFilter === 'EI') return q.pole === 'E' || q.pole === 'I';
+                if (currentQuestionFilter === 'SN') return q.pole === 'S' || q.pole === 'N';
+                if (currentQuestionFilter === 'TF') return q.pole === 'T' || q.pole === 'F';
+                if (currentQuestionFilter === 'JP') return q.pole === 'J' || q.pole === 'P';
+                return true;
+            });
+
+            if (filtered.length === 0) {
+                container.innerHTML = `<div class="text-center py-8 text-xs text-slate-400 bg-slate-50 rounded-2xl border border-dashed border-slate-200">Tidak ada pertanyaan pada kategori ini.</div>`;
+                return;
+            }
+
+            container.innerHTML = filtered.map((q, idx) => {
+                const realNumber = questions.findIndex(item => item.id === q.id) + 1;
+                return `
+                    <div class="p-3 rounded-xl bg-white border border-slate-200/80 hover:border-brand-200 flex items-center justify-between gap-3">
+                        <div class="flex items-start gap-2.5 min-w-0">
+                            <span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 font-bold text-xs shrink-0">#${realNumber}</span>
+                            <span class="px-2 py-0.5 rounded-md bg-brand-50 text-brand-700 font-bold text-xs shrink-0">${q.pole}</span>
+                            <p class="text-xs sm:text-sm text-slate-700 leading-snug">${escapeHtml(q.text)}</p>
+                        </div>
+                        <div class="flex items-center gap-1 shrink-0">
+                            <button type="button" onclick="editQuestionItem(${q.id})" title="Edit" class="p-1.5 rounded-lg text-slate-400 hover:text-brand-600 hover:bg-brand-50 cursor-pointer">
+                                <i data-lucide="pencil" class="w-4 h-4"></i>
+                            </button>
+                            <button type="button" onclick="deleteQuestionItem(${q.id})" title="Hapus" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 cursor-pointer">
+                                <i data-lucide="trash-2" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            lucide.createIcons();
+        }
+
+        function handleSaveQuestion(event) {
+            event.preventDefault();
+            const textInput = document.getElementById('input-q-text');
+            const poleInput = document.getElementById('input-q-pole');
+            const editIdInput = document.getElementById('edit-q-id');
+
+            const textVal = textInput.value.trim();
+            const poleVal = poleInput.value;
+            const editId = editIdInput.value ? Number(editIdInput.value) : null;
+
+            if (!textVal) return;
+
+            if (editId) {
+                const idx = questions.findIndex(q => q.id === editId);
+                if (idx !== -1) {
+                    questions[idx].text = textVal;
+                    questions[idx].pole = poleVal;
+                    showToast('Pertanyaan berhasil diperbarui.', 'success');
+                }
+            } else {
+                const newId = questions.length > 0 ? Math.max(...questions.map(q => q.id)) + 1 : 1;
+                questions.push({ id: newId, pole: poleVal, text: textVal });
+                showToast('Pertanyaan baru ditambahkan.', 'success');
+            }
+
+            saveQuestionsToStorage();
+            cancelEditQuestion();
+            renderManagerQuestionList();
+        }
+
+        function editQuestionItem(id) {
+            const q = questions.find(item => item.id === id);
+            if (!q) return;
+            document.getElementById('edit-q-id').value = q.id;
+            document.getElementById('input-q-text').value = q.text;
+            document.getElementById('input-q-pole').value = q.pole;
+            document.getElementById('q-form-title').textContent = 'Edit Pertanyaan';
+            document.getElementById('btn-save-q-label').textContent = 'Simpan Perubahan';
+            document.getElementById('btn-cancel-edit').classList.remove('hidden');
+            document.getElementById('input-q-text').focus();
+        }
+
+        function cancelEditQuestion() {
+            document.getElementById('edit-q-id').value = '';
+            document.getElementById('input-q-text').value = '';
+            document.getElementById('input-q-pole').value = 'E';
+            document.getElementById('q-form-title').textContent = 'Tambah Pertanyaan Baru';
+            document.getElementById('btn-save-q-label').textContent = 'Simpan Pertanyaan';
+            document.getElementById('btn-cancel-edit').classList.add('hidden');
+        }
+
+        function deleteQuestionItem(id) {
+            if (questions.length <= 4) {
+                showToast('Minimal harus tersisa 4 pertanyaan dalam bank soal.', 'warning');
+                return;
+            }
+            questions = questions.filter(q => q.id !== id);
+            saveQuestionsToStorage();
+            renderManagerQuestionList();
+            showToast('Pertanyaan dihapus.', 'info');
+        }
+
+        function confirmResetDefaultQuestions() {
+            openConfirmModal(
+                'Reset ke 70 Soal Standar?',
+                'Seluruh perubahan kustom pada daftar pertanyaan akan dikembalikan ke 70 soal revisi terbaru.',
+                () => {
+                    closeConfirmModal();
+                    questions = JSON.parse(JSON.stringify(defaultQuestions));
+                    saveQuestionsToStorage();
+                    cancelEditQuestion();
+                    renderManagerQuestionList();
+                    showToast('Bank soal dikembalikan ke 70 pertanyaan standar.', 'success');
+                }
+            );
+        }
+
+        function handleImportFileUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const ext = file.name.split('.').pop().toLowerCase();
+            const reader = new FileReader();
+
+            if (ext === 'xlsx' || ext === 'xls') {
+                reader.onload = function(e) {
+                    try {
+                        const data = new Uint8Array(e.target.result);
+                        const workbook = XLSX.read(data, { type: 'array' });
+                        const firstSheet = workbook.Sheets[workbook.SheetNames[0]];
+                        const rows = XLSX.utils.sheet_to_json(firstSheet, { header: 1 });
+                        const lines = [];
+                        rows.forEach(row => {
+                            if (Array.isArray(row) && row.length >= 2) {
+                                const text = String(row[0] || '').trim();
+                                const pole = String(row[1] || '').trim().toUpperCase();
+                                if (text && ['E','I','S','N','T','F','J','P'].includes(pole)) {
+                                    lines.push(`${text} | ${pole}`);
+                                }
+                            }
+                        });
+                        document.getElementById('bulk-import-textarea').value = lines.join('\n');
+                        showToast(`Berhasil membaca ${lines.length} soal valid dari file Excel.`, 'success');
+                    } catch (err) {
+                        showToast('Gagal membaca file Excel.', 'warning');
+                    }
+                };
+                reader.readAsArrayBuffer(file);
+            } else {
+                reader.onload = function(e) {
+                    const content = e.target.result;
+                    if (ext === 'json') {
+                        try {
+                            const parsed = JSON.parse(content);
+                            if (Array.isArray(parsed)) {
+                                const lines = parsed
+                                    .filter(item => item.text && ['E','I','S','N','T','F','J','P'].includes(String(item.pole).toUpperCase()))
+                                    .map(item => `${item.text} | ${String(item.pole).toUpperCase()}`);
+                                document.getElementById('bulk-import-textarea').value = lines.join('\n');
+                                showToast(`Berhasil membaca ${lines.length} soal dari JSON.`, 'success');
+                            }
+                        } catch (err) {
+                            showToast('Format JSON tidak valid.', 'warning');
+                        }
+                    } else {
+                        document.getElementById('bulk-import-textarea').value = content;
+                        showToast('File berhasil dimuat ke kotak pratinjau.', 'info');
+                    }
+                };
+                reader.readAsText(file);
+            }
+        }
+
+        function processBulkImport(mode) {
+            const raw = document.getElementById('bulk-import-textarea').value.trim();
+            if (!raw) {
+                showToast('Masukkan atau unggah daftar pertanyaan terlebih dahulu.', 'warning');
+                return;
+            }
+
+            const validPoles = ['E', 'I', 'S', 'N', 'T', 'F', 'J', 'P'];
+            const lines = raw.split(/\r?\n/);
+            const parsedItems = [];
+
+            lines.forEach(line => {
+                const trimmed = line.trim();
+                if (!trimmed) return;
+                const parts = trimmed.split(/\||;|,|\t/);
+                if (parts.length >= 2) {
+                    const poleCandidate = parts[parts.length - 1].trim().toUpperCase();
+                    const textCandidate = parts.slice(0, parts.length - 1).join(' ').trim();
+                    if (textCandidate && validPoles.includes(poleCandidate)) {
+                        parsedItems.push({ text: textCandidate, pole: poleCandidate });
+                    }
+                }
+            });
+
+            if (parsedItems.length === 0) {
+                showToast('Tidak ditemukan baris valid. Gunakan format: Teks Pertanyaan | E', 'warning');
+                return;
+            }
+
+            if (mode === 'replace') {
+                if (parsedItems.length < 4) {
+                    showToast('Minimal harus ada 4 pertanyaan valid untuk mengganti bank soal.', 'warning');
+                    return;
+                }
+                questions = parsedItems.map((item, idx) => ({ id: idx + 1, pole: item.pole, text: item.text }));
+            } else {
+                let nextId = questions.length > 0 ? Math.max(...questions.map(q => q.id)) + 1 : 1;
+                parsedItems.forEach(item => {
+                    questions.push({ id: nextId++, pole: item.pole, text: item.text });
+                });
+            }
+
+            saveQuestionsToStorage();
+            document.getElementById('bulk-import-textarea').value = '';
+            switchManagerTab('manual');
+            renderManagerQuestionList();
+            showToast(`Berhasil mengimpor ${parsedItems.length} pertanyaan!`, 'success');
+        }
+
+        // =========================================================================
+        // 8. RENDER & INTERAKSI KUESIONER
+        // =========================================================================
+        function getDimensionLabel(pole) {
+            if (pole === 'E' || pole === 'I') return 'Dimensi 1: Sumber Energi (E / I)';
+            if (pole === 'S' || pole === 'N') return 'Dimensi 2: Pola Informasi (S / N)';
+            if (pole === 'T' || pole === 'F') return 'Dimensi 3: Pengambilan Keputusan (T / F)';
+            return 'Dimensi 4: Gaya Kerja & Struktur (J / P)';
+        }
+
+        function renderQuestion() {
+            const total = questions.length;
+            if (total === 0) return;
+            if (currentQuestionIndex >= total) currentQuestionIndex = total - 1;
+            if (currentQuestionIndex < 0) currentQuestionIndex = 0;
+
+            const q = questions[currentQuestionIndex];
+            const answeredCount = questions.filter(item => answers[item.id] !== undefined).length;
+            const pct = Math.round((answeredCount / total) * 100);
+
+            document.getElementById('quiz-progress-label').textContent = `Soal ${currentQuestionIndex + 1} dari ${total}`;
+            document.getElementById('quiz-participant-badge').textContent = `Peserta: ${userProfile.name}`;
+            document.getElementById('quiz-answered-count').textContent = `${answeredCount} / ${total} Terjawab`;
+            document.getElementById('quiz-progress-pct').textContent = `${pct}%`;
+            document.getElementById('quiz-progress-bar').style.width = `${pct}%`;
+
+            document.getElementById('question-dim-badge').textContent = getDimensionLabel(q.pole);
+            document.getElementById('question-text').textContent = q.text;
+
+            // Render Likert Options
+            const optionsContainer = document.getElementById('likert-options-container');
+            const selectedVal = answers[q.id];
+
+            optionsContainer.innerHTML = likertScale.map(opt => {
+                const isSelected = selectedVal === opt.value;
+                return `
+                    <button type="button" onclick="selectAnswer(${q.id}, ${opt.value})"
+                        class="w-full text-left p-3.5 sm:p-4 rounded-2xl border transition-all flex items-center justify-between gap-3 cursor-pointer ${
+                            isSelected
+                                ? 'bg-brand-50/90 border-brand-600 ring-2 ring-brand-600/20 text-brand-900 shadow-xs'
+                                : 'bg-white hover:bg-slate-50 border-slate-200 text-slate-700'
+                        }">
+                        <div class="flex items-center gap-3.5">
+                            <span class="w-7 h-7 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 ${
+                                isSelected ? 'bg-brand-600 text-white' : 'bg-slate-100 text-slate-500'
+                            }">${opt.keyHint}</span>
+                            <div>
+                                <div class="font-semibold text-sm sm:text-base">${opt.label}</div>
+                                <div class="text-xs ${isSelected ? 'text-brand-700' : 'text-slate-400'}">${opt.sub}</div>
+                            </div>
+                        </div>
+                        <div class="w-5 h-5 rounded-full border-2 flex items-center justify-center shrink-0 ${
+                            isSelected ? 'border-brand-600 bg-brand-600' : 'border-slate-300'
+                        }">
+                            ${isSelected ? '<span class="w-2 h-2 rounded-full bg-white"></span>' : ''}
+                        </div>
+                    </button>
+                `;
+            }).join('');
+
+            // Prev / Next / Finish buttons
+            const btnPrev = document.getElementById('btn-prev-q');
+            const btnNext = document.getElementById('btn-next-q');
+            const btnFinish = document.getElementById('btn-finish-quiz');
+
+            btnPrev.disabled = currentQuestionIndex === 0;
+
+            if (currentQuestionIndex === total - 1) {
+                btnNext.classList.add('hidden');
+                btnFinish.classList.remove('hidden');
+                btnFinish.classList.add('inline-flex');
+            } else {
+                btnNext.classList.remove('hidden');
+                btnFinish.classList.add('hidden');
+                btnFinish.classList.remove('inline-flex');
+            }
+
+            // Render Question Navigation Grid
+            const navGrid = document.getElementById('question-nav-grid');
+            navGrid.innerHTML = questions.map((item, idx) => {
+                const isCurrent = idx === currentQuestionIndex;
+                const isAnswered = answers[item.id] !== undefined;
+                let btnStyle = 'bg-slate-100 text-slate-500 hover:bg-slate-200';
+                if (isCurrent) {
+                    btnStyle = 'bg-brand-600 text-white ring-2 ring-brand-600/30 font-bold';
+                } else if (isAnswered) {
+                    btnStyle = 'bg-emerald-500 text-white font-semibold';
+                }
+                return `
+                    <button type="button" onclick="jumpToQuestion(${idx})"
+                        class="h-8 rounded-lg text-xs transition-all cursor-pointer ${btnStyle}">
+                        ${idx + 1}
+                    </button>
+                `;
+            }).join('');
+        }
+
         function selectAnswer(questionId, value) {
             answers[questionId] = value;
             saveActiveSession();
             renderQuestion();
 
-            // Auto-advance dengan jeda halus jika belum di soal terakhir
             if (currentQuestionIndex < questions.length - 1) {
                 setTimeout(() => {
                     if (currentQuestionIndex < questions.length - 1) {
@@ -700,59 +1571,141 @@
                         saveActiveSession();
                         renderQuestion();
                     }
-                }, 240);
+                }, 220);
             }
         }
-// ... existing code ...
-        function confirmResetAnswers() {
-            openConfirmModal(
-                'Kosongkan Semua Jawaban?',
-                'Seluruh jawaban yang telah Anda pilih pada sesi ini akan dihapus.',
-                () => {
-                    closeConfirmModal();
-                    answers = {};
-                    currentQuestionIndex = 0;
-                    saveActiveSession();
-                    renderQuestion();
-                    showToast('Semua jawaban telah dikosongkan.', 'info');
-                }
-            );
+
+        function prevQuestion() {
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                saveActiveSession();
+                renderQuestion();
+            }
         }
 
-        function confirmRestart() {
-            openConfirmModal(
-                'Mulai Tes Baru?',
-                'Anda akan kembali ke halaman awal untuk mengisi data peserta baru atau mengulang tes.',
-                () => {
-                    closeConfirmModal();
-                    answers = {};
-                    currentQuestionIndex = 0;
-                    clearActiveSession();
-                    showSection('intro');
-                    checkSavedSessionBanner();
-                }
-            );
+        function nextQuestion() {
+            if (currentQuestionIndex < questions.length - 1) {
+                currentQuestionIndex++;
+                saveActiveSession();
+                renderQuestion();
+            }
         }
 
-        function confirmGoHome() {
-            const quizVisible = !document.getElementById('section-quiz').classList.contains('hidden');
-            if (quizVisible && Object.keys(answers).length > 0) {
-                openConfirmModal(
-                    'Kembali ke Halaman Awal?',
-                    'Progres jawaban Anda tersimpan otomatis dan dapat dilanjutkan kapan saja.',
-                    () => {
-                        closeConfirmModal();
-                        saveActiveSession();
-                        showSection('intro');
-                        checkSavedSessionBanner();
-                    }
-                );
+        function jumpToQuestion(index) {
+            currentQuestionIndex = index;
+            saveActiveSession();
+            renderQuestion();
+        }
+
+        // =========================================================================
+        // 9. PERHITUNGAN SKOR MBTI & ANALISIS KESESUAIAN PERAN
+        // =========================================================================
+        function computeMBTIScores() {
+            const poleScores = { E: 0, I: 0, S: 0, N: 0, T: 0, F: 0, J: 0, P: 0 };
+            const oppositeMap = { E: 'I', I: 'E', S: 'N', N: 'S', T: 'F', F: 'T', J: 'P', P: 'J' };
+
+            questions.forEach(q => {
+                const val = Number(answers[q.id] || 3);
+                const pole = q.pole;
+                const opp = oppositeMap[pole];
+                // Skala 1..5 -> poin ke kutub utama (val - 1) dan kutub lawan (5 - val)
+                poleScores[pole] += (val - 1);
+                poleScores[opp] += (5 - val);
+            });
+
+            function calcPair(leftCode, rightCode, leftLabel, rightLabel, title, colorLeft, colorRight) {
+                const lRaw = poleScores[leftCode];
+                const rRaw = poleScores[rightCode];
+                const sum = lRaw + rRaw;
+                let leftPct = sum === 0 ? 50 : Math.round((lRaw / sum) * 100);
+                let rightPct = 100 - leftPct;
+                const winner = leftPct >= rightPct ? leftCode : rightCode;
+
+                return {
+                    title,
+                    leftCode,
+                    rightCode,
+                    leftLabel,
+                    rightLabel,
+                    leftPct,
+                    rightPct,
+                    winner,
+                    colorLeft,
+                    colorRight
+                };
+            }
+
+            const dimEI = calcPair('E', 'I', 'Extraversion', 'Introversion', 'Sumber Energi', 'bg-brand-600', 'bg-indigo-500');
+            const dimSN = calcPair('S', 'N', 'Sensing', 'Intuition', 'Pola Informasi', 'bg-emerald-600', 'bg-teal-500');
+            const dimTF = calcPair('T', 'F', 'Thinking', 'Feeling', 'Pengambilan Keputusan', 'bg-amber-500', 'bg-orange-500');
+            const dimJP = calcPair('J', 'P', 'Judging', 'Perceiving', 'Gaya Kerja & Struktur', 'bg-rose-500', 'bg-pink-500');
+
+            const type = `${dimEI.winner}${dimSN.winner}${dimTF.winner}${dimJP.winner}`;
+
+            return {
+                type,
+                totalQuestions: questions.length,
+                dimensions: [dimEI, dimSN, dimTF, dimJP]
+            };
+        }
+
+        function generateRoleFitAnalysis(mbtiType, job, jobDesc) {
+            const contextText = `${job} ${jobDesc}`.toLowerCase();
+            const isE = mbtiType[0] === 'E';
+            const isS = mbtiType[1] === 'S';
+            const isT = mbtiType[2] === 'T';
+            const isJ = mbtiType[3] === 'J';
+
+            const isLeadership = /manajer|manager|supervisor|lead|kepala|direktur|koordinator|memimpin/.test(contextText);
+            const isAnalytical = /data|analisis|analis|keuangan|finance|audit|akuntansi|laporan|it|sistem|engineer/.test(contextText);
+            const isPeople = /hr|sdm|pelayanan|service|klien|pelanggan|sales|negosiasi|marketing|humas|guru|trainer/.test(contextText);
+            const isCreative = /kreatif|desain|design|konten|kampanye|konsep|produk|inovasi/.test(contextText);
+
+            let strength = '';
+            let challenge = '';
+            let strategy = '';
+
+            if (isLeadership) {
+                strength = isT && isJ
+                    ? `Kombinasi ${mbtiType} memberi ketegasan, struktur target yang jelas, dan objektivitas kuat untuk memimpin posisi ${job}.`
+                    : `Tipe ${mbtiType} membawa pendekatan kepemimpinan yang ${isE ? 'komunikatif dan menggerakkan tim' : 'reflektif dan mendalam'} dalam peran ${job}.`;
+                challenge = isJ
+                    ? 'Perubahan mendadak di lapangan atau anggota tim yang kurang disiplin berpotensi memicu stres jika tidak dikelola.'
+                    : 'Menjaga konsistensi pengawasan detail administratif harian dapat terasa menguras energi.';
+                strategy = 'Gunakan jadwal evaluasi mingguan yang terukur dan delegasikan detail rutin sesuai kekuatan masing-masing anggota tim.';
+            } else if (isAnalytical) {
+                strength = isS && isT
+                    ? `Preferensi ${mbtiType} sangat selaras dengan tuntutan akurasi data, logika sistematis, dan ketelitian tinggi pada posisi ${job}.`
+                    : `Tipe ${mbtiType} mampu melihat pola dan makna di balik data secara ${isN ? 'konseptual dan strategis' : 'teliti dan terstruktur'}.`;
+                challenge = isE
+                    ? 'Pekerjaan analisis individu dalam durasi panjang tanpa interaksi diskusi dapat terasa monoton.'
+                    : 'Tuntutan presentasi mendadak atau rapat beruntun dapat menguras fokus mendalam Anda.';
+                strategy = 'Blokir waktu fokus (deep work) tanpa gangguan untuk pengolahan data, lalu siapkan ringkasan poin utama sebelum rapat koordinasi.';
+            } else if (isPeople) {
+                strength = isE || !isT
+                    ? `Karakter ${mbtiType} memudahkan Anda membangun kepercayaan, empati, dan komunikasi efektif dengan klien maupun tim di posisi ${job}.`
+                    : `Tipe ${mbtiType} memberikan solusi yang objektif, terstruktur, dan dapat diandalkan saat menangani kebutuhan klien pada peran ${job}.`;
+                challenge = !isE
+                    ? 'Interaksi intensif dengan banyak orang sepanjang hari membutuhkan jeda pemulihan energi agar tidak mengalami kelelahan sosial.'
+                    : 'Menangani dokumen tindak lanjut setelah pertemuan sering kali terasa lebih berat dibanding sesi komunikasinya.';
+                strategy = 'Jadwalkan jeda singkat di antara sesi pertemuan intensif dan gunakan template catatan tindak lanjut agar setiap komitmen tercatat rapi.';
+            } else if (isCreative) {
+                strength = isN
+                    ? `Preferensi Intuitif pada ${mbtiType} menjadi modal utama dalam menghasilkan ide segar, konsep orisinal, dan eksplorasi visual di posisi ${job}.`
+                    : `Tipe ${mbtiType} unggul dalam menerjemahkan ide kreatif menjadi eksekusi nyata yang rapi, praktis, dan tepat sasaran.`;
+                challenge = !isJ
+                    ? 'Menjaga tenggat waktu revisi berulang atau aturan teknis yang terlalu kaku dapat menghambat aliran ide Anda.'
+                    : 'Ketidakpastian arahan awal proyek dapat membuat Anda merasa kurang nyaman sebelum kerangka kerja terbentuk.';
+                strategy = 'Bagi proses kreatif menjadi dua tahap terpisah: sesi eksplorasi bebas terlebih dahulu, diikuti sesi penyuntingan sesuai tenggat waktu.';
             } else {
-                showSection('intro');
-                checkSavedSessionBanner();
+                strength = `Sebagai ${mbtiType}, Anda membawa keunggulan alami berupa ${isJ ? 'keteraturan dan ketuntasan kerja' : 'keluwesan dan adaptabilitas'} serta pendekatan ${isT ? 'logis-objektif' : 'empatik-kolaboratif'} dalam menjalankan peran ${job}.`;
+                challenge = `Tugas yang menuntut gaya berlawanan secara terus-menerus—seperti ${isE ? 'bekerja terisolasi terlalu lama' : 'rapat intensif tanpa jeda'} atau ${isJ ? 'perubahan mendadak tanpa struktur' : 'rutinitas kaku berulang'}—dapat memicu kejenuhan.`;
+                strategy = 'Selaraskan ritme harian Anda dengan memprioritaskan tugas paling menantang pada jam energi puncak, serta komunikasikan ekspektasi kerja secara jelas dengan tim.';
             }
+
+            return { strength, challenge, strategy };
         }
-// ... existing code ...
+
         function calculateAndShowResults() {
             const unansweredCount = questions.filter(q => answers[q.id] === undefined).length;
             if (unansweredCount > 0) {
@@ -779,7 +1732,6 @@
         function renderResultsView(calc) {
             const profile = mbtiProfiles[calc.type] || mbtiProfiles['INTJ'];
 
-            // Identitas Peserta di Header Hasil
             const initials = (userProfile.name || 'PS')
                 .split(' ')
                 .filter(Boolean)
@@ -792,13 +1744,11 @@
             document.getElementById('res-date').textContent = userProfile.completedAt;
             document.getElementById('res-q-total-info').textContent = `Berdasarkan ${calc.totalQuestions} pertanyaan`;
 
-            // Isi Hero Result
             document.getElementById('res-type-code').textContent = calc.type;
             document.getElementById('res-type-title').textContent = profile.title;
             document.getElementById('res-type-tagline').textContent = `"${profile.tagline}"`;
             document.getElementById('res-type-summary').textContent = profile.summary;
 
-            // Isi Analisis Kesesuaian Pekerjaan & Job Desc
             const roleFit = generateRoleFitAnalysis(calc.type, userProfile.job, userProfile.jobDesc);
             document.getElementById('role-fit-mbti-badge').textContent = calc.type;
             document.getElementById('role-fit-job-badge').textContent = userProfile.job;
@@ -814,7 +1764,6 @@
                 jobDescBox.classList.add('hidden');
             }
 
-            // Render Dimension Bars
             const barsContainer = document.getElementById('dimension-bars-container');
             barsContainer.innerHTML = '';
 
@@ -840,30 +1789,23 @@
                 barsContainer.appendChild(row);
             });
 
-            // Strengths
-            const strengthsList = document.getElementById('res-strengths');
-            strengthsList.innerHTML = profile.strengths.map(item => `
+            document.getElementById('res-strengths').innerHTML = profile.strengths.map(item => `
                 <li class="flex items-start gap-2.5">
                     <i data-lucide="check" class="w-4 h-4 text-emerald-500 shrink-0 mt-0.5"></i>
                     <span>${item}</span>
                 </li>
             `).join('');
 
-            // Growth Areas
-            const growthList = document.getElementById('res-growth');
-            growthList.innerHTML = profile.growth.map(item => `
+            document.getElementById('res-growth').innerHTML = profile.growth.map(item => `
                 <li class="flex items-start gap-2.5">
                     <i data-lucide="arrow-up-right" class="w-4 h-4 text-amber-500 shrink-0 mt-0.5"></i>
                     <span>${item}</span>
                 </li>
             `).join('');
 
-            // Work Style
             document.getElementById('res-workstyle').textContent = profile.workstyle;
 
-            // Careers
-            const careersContainer = document.getElementById('res-careers');
-            careersContainer.innerHTML = profile.careers.map(career => `
+            document.getElementById('res-careers').innerHTML = profile.careers.map(career => `
                 <span class="px-3.5 py-1.5 rounded-xl bg-indigo-50/80 text-brand-700 border border-indigo-100 text-xs sm:text-sm font-medium">
                     ${career}
                 </span>
@@ -871,7 +1813,67 @@
 
             lucide.createIcons();
         }
-// ... existing code ...
+
+        // =========================================================================
+        // 10. EKSPOR, SALIN, UNDUH & RIWAYAT
+        // =========================================================================
+        function buildReportText() {
+            if (!latestCalculation) return '';
+            const profile = mbtiProfiles[latestCalculation.type] || mbtiProfiles['INTJ'];
+            const roleFit = generateRoleFitAnalysis(latestCalculation.type, userProfile.job, userProfile.jobDesc);
+            const dims = latestCalculation.dimensions;
+
+            return [
+                '====================================================',
+                'LAPORAN ANALISIS MANDIRI KEPRIBADIAN MBTI',
+                'MufidPersonaID — MUFID Talent & Performance Solutions',
+                '====================================================',
+                `Nama Peserta   : ${userProfile.name}`,
+                `Pekerjaan      : ${userProfile.job}`,
+                `Job Desc       : ${userProfile.jobDesc || '-'}`,
+                `Tanggal Tes    : ${userProfile.completedAt}`,
+                '----------------------------------------------------',
+                `TIPE KEPRIBADIAN: ${latestCalculation.type} (${profile.title})`,
+                `"${profile.tagline}"`,
+                '',
+                'RINCIAN PERSENTASE DIMENSI:',
+                `- ${dims[0].leftLabel} (${dims[0].leftCode}): ${dims[0].leftPct}%  vs  ${dims[0].rightLabel} (${dims[0].rightCode}): ${dims[0].rightPct}%`,
+                `- ${dims[1].leftLabel} (${dims[1].leftCode}): ${dims[1].leftPct}%  vs  ${dims[1].rightLabel} (${dims[1].rightCode}): ${dims[1].rightPct}%`,
+                `- ${dims[2].leftLabel} (${dims[2].leftCode}): ${dims[2].leftPct}%  vs  ${dims[2].rightLabel} (${dims[2].rightCode}): ${dims[2].rightPct}%`,
+                `- ${dims[3].leftLabel} (${dims[3].leftCode}): ${dims[3].leftPct}%  vs  ${dims[3].rightLabel} (${dims[3].rightCode}): ${dims[3].rightPct}%`,
+                '',
+                'RINGKASAN KARAKTER:',
+                profile.summary,
+                '',
+                'ANALISIS KESESUAIAN PEKERJAAN & PERAN:',
+                `+ Kekuatan Alami   : ${roleFit.strength}`,
+                `! Potensi Tantangan: ${roleFit.challenge}`,
+                `* Strategi Optimasi: ${roleFit.strategy}`,
+                '',
+                'KEKUATAN UTAMA:',
+                ...profile.strengths.map(s => `- ${s}`),
+                '',
+                'AREA PENGEMBANGAN DIRI:',
+                ...profile.growth.map(g => `- ${g}`),
+                '',
+                'GAYA KERJA & KOLABORASI:',
+                profile.workstyle,
+                '',
+                `REKOMENDASI KARIER: ${profile.careers.join(', ')}`,
+                '===================================================='
+            ].join('\n');
+        }
+
+        function copyResultText() {
+            const text = buildReportText();
+            if (!text) return;
+            navigator.clipboard.writeText(text).then(() => {
+                showToast('Hasil analisis berhasil disalin ke clipboard!', 'success');
+            }).catch(() => {
+                showToast('Gagal menyalin otomatis. Gunakan fitur Unduh Laporan.', 'warning');
+            });
+        }
+
         function downloadResultReport() {
             const text = buildReportText();
             const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
@@ -929,7 +1931,7 @@
         }
 
         // =========================================================================
-        // 10. RIWAYAT HASIL TES (HISTORY MODAL)
+        // 11. RIWAYAT HASIL TES (HISTORY MODAL)
         // =========================================================================
         function openHistoryModal() {
             renderHistoryList();
@@ -1065,7 +2067,107 @@
         }
 
         // =========================================================================
-        // 11. PINTASAN KEYBOARD (1-5 UNTUK JAWAB, PANAH UNTUK NAVIGASI)
+        // 12. MODAL KONFIRMASI, TOAST & UTILITAS
+        // =========================================================================
+        function confirmResetAnswers() {
+            openConfirmModal(
+                'Kosongkan Semua Jawaban?',
+                'Seluruh jawaban yang telah Anda pilih pada sesi ini akan dihapus.',
+                () => {
+                    closeConfirmModal();
+                    answers = {};
+                    currentQuestionIndex = 0;
+                    saveActiveSession();
+                    renderQuestion();
+                    showToast('Semua jawaban telah dikosongkan.', 'info');
+                }
+            );
+        }
+
+        function confirmRestart() {
+            openConfirmModal(
+                'Mulai Tes Baru?',
+                'Anda akan kembali ke halaman awal untuk mengisi data peserta baru atau mengulang tes.',
+                () => {
+                    closeConfirmModal();
+                    answers = {};
+                    currentQuestionIndex = 0;
+                    clearActiveSession();
+                    showSection('intro');
+                    checkSavedSessionBanner();
+                }
+            );
+        }
+
+        function confirmGoHome() {
+            const quizVisible = !document.getElementById('section-quiz').classList.contains('hidden');
+            if (quizVisible && Object.keys(answers).length > 0) {
+                openConfirmModal(
+                    'Kembali ke Halaman Awal?',
+                    'Progres jawaban Anda tersimpan otomatis dan dapat dilanjutkan kapan saja.',
+                    () => {
+                        closeConfirmModal();
+                        saveActiveSession();
+                        showSection('intro');
+                        checkSavedSessionBanner();
+                    }
+                );
+            } else {
+                showSection('intro');
+                checkSavedSessionBanner();
+            }
+        }
+
+        function openConfirmModal(title, message, onConfirm) {
+            document.getElementById('confirm-title').textContent = title;
+            document.getElementById('confirm-message').textContent = message;
+            const actionBtn = document.getElementById('confirm-action-btn');
+            actionBtn.onclick = onConfirm;
+            const modal = document.getElementById('confirm-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            lucide.createIcons();
+        }
+
+        function closeConfirmModal() {
+            const modal = document.getElementById('confirm-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            if (!container) return;
+
+            const styles = {
+                success: 'bg-emerald-600 text-white',
+                warning: 'bg-amber-600 text-white',
+                info: 'bg-slate-900 text-white'
+            };
+
+            const toast = document.createElement('div');
+            toast.className = `${styles[type] || styles.info} px-4 py-3 rounded-2xl shadow-lg text-xs sm:text-sm font-medium flex items-center justify-between gap-3 pointer-events-auto transition-all duration-300`;
+            toast.innerHTML = `<span>${escapeHtml(message)}</span>`;
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateY(8px)';
+                setTimeout(() => toast.remove(), 300);
+            }, 3200);
+        }
+
+        function escapeHtml(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+
+        // =========================================================================
+        // 13. PINTASAN KEYBOARD (1-5 UNTUK JAWAB, PANAH UNTUK NAVIGASI)
         // =========================================================================
         document.addEventListener('keydown', function(e) {
             const quizSection = document.getElementById('section-quiz');
